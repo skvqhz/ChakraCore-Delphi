@@ -2,7 +2,7 @@
 
 **Подготовка Delphi XE5 и ChakraCore для Win32 и Win64**
 
-[Репозиторий проекта](https://github.com/skvqhz/ChakraCore-Delphi) · [HTML для локального просмотра](report.html) · [Исходные файлы](source/)
+[Репозиторий проекта](https://github.com/skvqhz/ChakraCore-Delphi) · [Исходные файлы](source/)
 
 Для просмотра HTML скачайте эту ветку целиком, распакуйте архив и откройте `report.html`.
 
