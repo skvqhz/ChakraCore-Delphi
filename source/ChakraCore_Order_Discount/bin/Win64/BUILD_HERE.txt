@@ -1,0 +1,2 @@
+Delphi build output: DiscountDemo.exe and DiscountTests.exe (Win64).
+Build DiscountDemo.dproj / DiscountTests.dproj or run Build_Win64.bat.

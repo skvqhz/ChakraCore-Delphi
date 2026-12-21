@@ -1,0 +1,16 @@
+{
+  "orderId": "ORDER-001",
+  "customer": "Мария",
+  "items": [
+    {
+      "name": "Клавиатура",
+      "priceCents": 300000,
+      "quantity": 1
+    },
+    {
+      "name": "Мышь",
+      "priceCents": 150000,
+      "quantity": 2
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "orderId": "ORDER-001",
+  "customer": "Мария",
+  "items": [
+    {
+      "priceCents": 300000,
+      "quantity": 2
+    }
+  ]
+}

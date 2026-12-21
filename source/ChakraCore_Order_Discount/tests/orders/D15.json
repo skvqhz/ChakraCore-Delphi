@@ -1,0 +1,11 @@
+{
+  "orderId": "ORDER-001",
+  "customer": "Мария",
+  "items": [
+    {
+      "name": "Учебный товар",
+      "priceCents": "300000",
+      "quantity": 2
+    }
+  ]
+}

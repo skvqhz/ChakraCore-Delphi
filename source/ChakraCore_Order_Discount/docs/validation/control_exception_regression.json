@@ -1,0 +1,390 @@
+{
+  "scope": "ChakraCore 1.11.24 Linux x64 control; legacy and fixed exception retrieval paths. Not a Delphi/Windows test run. D29 validates rule-change semantics; target EXE hash assertions remain Windows checks.",
+  "summaries": [
+    {
+      "path": "legacy_metadata",
+      "passed": 20,
+      "failed_ids": [
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D18",
+        "D23",
+        "D24",
+        "D25",
+        "D26",
+        "D27"
+      ],
+      "tests": [
+        {
+          "id": "D01",
+          "passed": true,
+          "expected": "[40000,0,0,40000,1,2]",
+          "actual": "[40000,0,0,40000,1,2]"
+        },
+        {
+          "id": "D02",
+          "passed": true,
+          "expected": "[499999,0,0,499999,1,1]",
+          "actual": "[499999,0,0,499999,1,1]"
+        },
+        {
+          "id": "D03",
+          "passed": true,
+          "expected": "[500000,10,50000,450000,1,2]",
+          "actual": "[500000,10,50000,450000,1,2]"
+        },
+        {
+          "id": "D04",
+          "passed": true,
+          "expected": "[600000,10,60000,540000,1,2]",
+          "actual": "[600000,10,60000,540000,1,2]"
+        },
+        {
+          "id": "D05",
+          "passed": true,
+          "expected": "[600000,10,60000,540000,2,3]",
+          "actual": "[600000,10,60000,540000,2,3]"
+        },
+        {
+          "id": "D06",
+          "passed": true,
+          "expected": "[600000,20,120000,480000,1,2]",
+          "actual": "[600000,20,120000,480000,1,2]"
+        },
+        {
+          "id": "D07",
+          "passed": true,
+          "expected": "[500000,20,100000,400000,1,2]",
+          "actual": "[500000,20,100000,400000,1,2]"
+        },
+        {
+          "id": "D08",
+          "passed": true,
+          "expected": "[500005,10,50000,450005,1,1]",
+          "actual": "[500005,10,50000,450005,1,1]"
+        },
+        {
+          "id": "D09",
+          "passed": true,
+          "expected": "[1,0,0,1,1,1]",
+          "actual": "[1,0,0,1,1,1]"
+        },
+        {
+          "id": "D10",
+          "passed": true,
+          "expected": "[40000,0,0,40000,1,2]",
+          "actual": "[40000,0,0,40000,1,2]"
+        },
+        {
+          "id": "D11",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D12",
+          "passed": false,
+          "expected": "TypeError",
+          "actual": "JsrtError"
+        },
+        {
+          "id": "D13",
+          "passed": false,
+          "expected": "TypeError",
+          "actual": "JsrtError"
+        },
+        {
+          "id": "D14",
+          "passed": false,
+          "expected": "TypeError",
+          "actual": "JsrtError"
+        },
+        {
+          "id": "D15",
+          "passed": false,
+          "expected": "TypeError",
+          "actual": "JsrtError"
+        },
+        {
+          "id": "D16",
+          "passed": true,
+          "expected": "SyntaxError",
+          "actual": "SyntaxError"
+        },
+        {
+          "id": "D17",
+          "passed": true,
+          "expected": "SyntaxError",
+          "actual": "SyntaxError"
+        },
+        {
+          "id": "D18",
+          "passed": false,
+          "expected": "TypeError",
+          "actual": "JsrtError"
+        },
+        {
+          "id": "D19",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D20",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D21",
+          "passed": true,
+          "expected": "RangeError",
+          "actual": "RangeError"
+        },
+        {
+          "id": "D22",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D23",
+          "passed": false,
+          "expected": "TypeError",
+          "actual": "JsrtError"
+        },
+        {
+          "id": "D24",
+          "passed": false,
+          "expected": "TypeError",
+          "actual": "JsrtError"
+        },
+        {
+          "id": "D25",
+          "passed": false,
+          "expected": "TypeError",
+          "actual": "JsrtError"
+        },
+        {
+          "id": "D26",
+          "passed": false,
+          "expected": "TypeError",
+          "actual": "JsrtError"
+        },
+        {
+          "id": "D27",
+          "passed": false,
+          "expected": "[600000,10,60000,540000,1,2]",
+          "actual": "[600000,10,60000,540000,1,2]"
+        },
+        {
+          "id": "D28",
+          "passed": true,
+          "expected": "[600000,10,60000,540000,1,2]",
+          "actual": "[600000,10,60000,540000,1,2]"
+        },
+        {
+          "id": "D29",
+          "passed": true,
+          "expected": "[600000,20,120000,480000,1,2]",
+          "actual": "[600000,20,120000,480000,1,2]"
+        },
+        {
+          "id": "D30",
+          "passed": true,
+          "expected": "RangeError",
+          "actual": "RangeError"
+        }
+      ]
+    },
+    {
+      "path": "fixed_direct_exception",
+      "passed": 30,
+      "failed_ids": [],
+      "tests": [
+        {
+          "id": "D01",
+          "passed": true,
+          "expected": "[40000,0,0,40000,1,2]",
+          "actual": "[40000,0,0,40000,1,2]"
+        },
+        {
+          "id": "D02",
+          "passed": true,
+          "expected": "[499999,0,0,499999,1,1]",
+          "actual": "[499999,0,0,499999,1,1]"
+        },
+        {
+          "id": "D03",
+          "passed": true,
+          "expected": "[500000,10,50000,450000,1,2]",
+          "actual": "[500000,10,50000,450000,1,2]"
+        },
+        {
+          "id": "D04",
+          "passed": true,
+          "expected": "[600000,10,60000,540000,1,2]",
+          "actual": "[600000,10,60000,540000,1,2]"
+        },
+        {
+          "id": "D05",
+          "passed": true,
+          "expected": "[600000,10,60000,540000,2,3]",
+          "actual": "[600000,10,60000,540000,2,3]"
+        },
+        {
+          "id": "D06",
+          "passed": true,
+          "expected": "[600000,20,120000,480000,1,2]",
+          "actual": "[600000,20,120000,480000,1,2]"
+        },
+        {
+          "id": "D07",
+          "passed": true,
+          "expected": "[500000,20,100000,400000,1,2]",
+          "actual": "[500000,20,100000,400000,1,2]"
+        },
+        {
+          "id": "D08",
+          "passed": true,
+          "expected": "[500005,10,50000,450005,1,1]",
+          "actual": "[500005,10,50000,450005,1,1]"
+        },
+        {
+          "id": "D09",
+          "passed": true,
+          "expected": "[1,0,0,1,1,1]",
+          "actual": "[1,0,0,1,1,1]"
+        },
+        {
+          "id": "D10",
+          "passed": true,
+          "expected": "[40000,0,0,40000,1,2]",
+          "actual": "[40000,0,0,40000,1,2]"
+        },
+        {
+          "id": "D11",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D12",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D13",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D14",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D15",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D16",
+          "passed": true,
+          "expected": "SyntaxError",
+          "actual": "SyntaxError"
+        },
+        {
+          "id": "D17",
+          "passed": true,
+          "expected": "SyntaxError",
+          "actual": "SyntaxError"
+        },
+        {
+          "id": "D18",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D19",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D20",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D21",
+          "passed": true,
+          "expected": "RangeError",
+          "actual": "RangeError"
+        },
+        {
+          "id": "D22",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D23",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D24",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D25",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D26",
+          "passed": true,
+          "expected": "TypeError",
+          "actual": "TypeError"
+        },
+        {
+          "id": "D27",
+          "passed": true,
+          "expected": "[600000,10,60000,540000,1,2]",
+          "actual": "[600000,10,60000,540000,1,2]"
+        },
+        {
+          "id": "D28",
+          "passed": true,
+          "expected": "[600000,10,60000,540000,1,2]",
+          "actual": "[600000,10,60000,540000,1,2]"
+        },
+        {
+          "id": "D29",
+          "passed": true,
+          "expected": "[600000,20,120000,480000,1,2]",
+          "actual": "[600000,20,120000,480000,1,2]"
+        },
+        {
+          "id": "D30",
+          "passed": true,
+          "expected": "RangeError",
+          "actual": "RangeError"
+        }
+      ]
+    }
+  ]
+}

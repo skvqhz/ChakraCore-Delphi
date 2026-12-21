@@ -1,0 +1,11 @@
+{
+  "orderId": "ORDER-001",
+  "customer": "Мария \"Тест\" \\ Unicode ☺",
+  "items": [
+    {
+      "name": "Учебный товар",
+      "priceCents": 20000,
+      "quantity": 2
+    }
+  ]
+}

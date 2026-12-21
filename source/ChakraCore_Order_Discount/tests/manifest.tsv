@@ -1,0 +1,31 @@
+﻿id	title	order_file	rule_file	expected_status	expected_value	mode
+D01	Обычный заказ без скидки	tests/orders/D01.json	scripts/pricing_10.js	OK	[40000,0,0,40000,1,2]	normal
+D02	Сумма на копейку ниже порога	tests/orders/D02.json	scripts/pricing_10.js	OK	[499999,0,0,499999,1,1]	normal
+D03	Сумма точно на пороге	tests/orders/D03.json	scripts/pricing_10.js	OK	[500000,10,50000,450000,1,2]	normal
+D04	Заказ на 6000 со скидкой 10%	tests/orders/D04.json	scripts/pricing_10.js	OK	[600000,10,60000,540000,1,2]	normal
+D05	Несколько позиций и количество	tests/orders/D05.json	scripts/pricing_10.js	OK	[600000,10,60000,540000,2,3]	normal
+D06	То же с правилом скидки 20%	tests/orders/D06.json	scripts/pricing_20.js	OK	[600000,20,120000,480000,1,2]	normal
+D07	Порог при правиле 20%	tests/orders/D07.json	scripts/pricing_20.js	OK	[500000,20,100000,400000,1,2]	normal
+D08	Округление половины копейки	tests/orders/D08.json	scripts/pricing_10.js	OK	[500005,10,50000,450005,1,1]	normal
+D09	Минимальная цена одна копейка	tests/orders/D09.json	scripts/pricing_10.js	OK	[1,0,0,1,1,1]	normal
+D10	Русский текст и кавычки	tests/orders/D10.json	scripts/pricing_10.js	OK	[40000,0,0,40000,1,2]	normal
+D11	Пустой заказ	tests/orders/D11.json	scripts/pricing_10.js	ERROR	TypeError	normal
+D12	Нулевое количество	tests/orders/D12.json	scripts/pricing_10.js	ERROR	TypeError	normal
+D13	Отрицательная цена	tests/orders/D13.json	scripts/pricing_10.js	ERROR	TypeError	normal
+D14	Дробное количество	tests/orders/D14.json	scripts/pricing_10.js	ERROR	TypeError	normal
+D15	Цена задана строкой	tests/orders/D15.json	scripts/pricing_10.js	ERROR	TypeError	normal
+D16	Некорректный JSON	tests/orders/D16.json	scripts/pricing_10.js	ERROR	SyntaxError	normal
+D17	Синтаксическая ошибка в JS	tests/orders/D17.json	scripts/broken.js	ERROR	SyntaxError	normal
+D18	Неограниченное числовое значение	tests/orders/D18.json	scripts/pricing_10.js	ERROR	TypeError	normal
+D19	Отсутствует название товара	tests/orders/D19.json	scripts/pricing_10.js	ERROR	TypeError	normal
+D20	Отсутствует массив позиций	tests/orders/D20.json	scripts/pricing_10.js	ERROR	TypeError	normal
+D21	Превышен предел суммы	tests/orders/D21.json	scripts/pricing_10.js	ERROR	RangeError	normal
+D22	Вместо заказа передан null	tests/orders/D22.json	scripts/pricing_10.js	ERROR	TypeError	normal
+D23	Отрицательное количество	tests/orders/D23.json	scripts/pricing_10.js	ERROR	TypeError	normal
+D24	Дробная цена в копейках	tests/orders/D24.json	scripts/pricing_10.js	ERROR	TypeError	normal
+D25	Нулевая цена	tests/orders/D25.json	scripts/pricing_10.js	ERROR	TypeError	normal
+D26	Количество задано строкой	tests/orders/D26.json	scripts/pricing_10.js	ERROR	TypeError	normal
+D27	Восстановление после ошибки данных	tests/orders/D27.json	scripts/pricing_10.js	OK	[600000,10,60000,540000,1,2]	recovery_runtime
+D28	Восстановление после ошибки синтаксиса	tests/orders/D28.json	scripts/pricing_10.js	OK	[600000,10,60000,540000,1,2]	recovery_syntax
+D29	Изменение файла правила без изменения EXE	tests/orders/D29.json	scripts/pricing_10.js	OK	[600000,20,120000,480000,1,2]	hot_reload
+D30	Предел суммы нескольких позиций	tests/orders/D30.json	scripts/pricing_10.js	ERROR	RangeError	normal

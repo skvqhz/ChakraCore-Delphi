@@ -1,0 +1,178 @@
+﻿id	group	tier	mode	timeout_ms	file	expected	title	explanation
+B001	Базовые типы и операторы	core	value	10000	cases/B001.js	14	Арифметика и приоритет	Умножение выполняется раньше сложения.
+B002	Базовые типы и операторы	core	value	10000	cases/B002.js	[true,false,true,false]	Строгое и нестрогое сравнение	Преобразование типов применяется только при нестрогом сравнении.
+B003	Базовые типы и операторы	core	value	10000	cases/B003.js	["number","string","boolean","undefined","object","function"]	Определение основных типов	Сохраняется историческое значение typeof null.
+B004	Базовые типы и операторы	core	value	10000	cases/B004.js	[true,true]	Отрицательный ноль	Знак нуля влияет на результат деления.
+B005	Базовые типы и операторы	core	value	10000	cases/B005.js	[true,false,false,true]	NaN и конечные числа	NaN не равен самому себе, Infinity не является конечным.
+B006	Базовые типы и операторы	core	value	10000	cases/B006.js	0	Короткое замыкание	Правые части логических выражений не выполняются без необходимости.
+B007	Базовые типы и операторы	core	value	10000	cases/B007.js	[1,7,4,16,4294967295]	Побитовые операции	Побитовые операции используют 32-разрядное представление и в Win64.
+B008	Базовые типы и операторы	core	value	10000	cases/B008.js	[12.5,"false",false,true]	Явное преобразование типов	Пустая строка ложна, объект массива истинен.
+B009	Базовые типы и операторы	core	value	10000	cases/B009.js	[false,true]	Точность Number	Разрядность EXE не меняет семантику Number и его точность.
+B010	Базовые типы и операторы	core	value	10000	cases/B010.js	"ReferenceError"	Строгий режим и глобальная переменная	Необъявленное присваивание запрещено в strict mode.
+L001	Области видимости	feature	value	10000	cases/L001.js	"outside"	Блочная область let	Внутреннее let не меняет внешнюю привязку.
+L002	Области видимости	feature	value	10000	cases/L002.js	"undefined"	Блочная область const	Имя const недоступно за пределами блока.
+L003	Области видимости	feature	throw:TypeError	10000	cases/L003.js	TypeError	Повторное присваивание const	Проверяется реальный запрет повторного присваивания const.
+L004	Области видимости	feature	value	10000	cases/L004.js	2	Объект внутри const изменяем	Const фиксирует привязку, но не замораживает объект.
+L005	Области видимости	feature	throw:ReferenceError	10000	cases/L005.js	ReferenceError	Временная мёртвая зона	Обращение к let до инициализации должно завершиться ошибкой.
+L006	Области видимости	feature	throw:SyntaxError	10000	cases/L006.js	SyntaxError	Повторное объявление let	Неверный синтаксис проверяется отдельным сценарием.
+L007	Области видимости	feature	value	10000	cases/L007.js	[0,1,2]	Замыкания в цикле let	Каждая итерация let имеет собственную привязку.
+L008	Области видимости	core	value	10000	cases/L008.js	[3,3,3]	Замыкания в цикле var	Контрольный пример отличает var от let.
+F001	Функции и вызовы	core	value	10000	cases/F001.js	[5,6,7]	Замыкание счётчика	Состояние сохраняется между вызовами.
+F002	Функции и вызовы	feature	value	10000	cases/F002.js	[7,7,null,3]	Значение параметра по умолчанию	Проверяются отсутствие аргумента, undefined, null и явное число.
+F003	Функции и вызовы	feature	value	10000	cases/F003.js	[0,6]	Rest параметры	Проверяются пустой и непустой списки аргументов.
+F004	Функции и вызовы	feature	value	10000	cases/F004.js	12	Стрелочная функция	Изолированная проверка стрелочного синтаксиса.
+F005	Функции и вызовы	feature	value	10000	cases/F005.js	9	Лексический this у стрелки	В отличие от исходного примера проверяется захват this.
+F006	Функции и вызовы	feature	throw:TypeError	10000	cases/F006.js	TypeError	Стрелка не является конструктором	new не должен создавать экземпляр стрелочной функции.
+F007	Функции и вызовы	feature	value	10000	cases/F007.js	6	Spread при вызове	Spread проверяется отдельно от rest.
+F008	Функции и вызовы	core	value	10000	cases/F008.js	[6,9,12]	bind call и apply	Проверяется передача this и аргументов.
+F009	Функции и вызовы	core	value	10000	cases/F009.js	5040	Рекурсия	Рекурсивные вызовы с конечной глубиной.
+F010	Функции и вызовы	core	value	10000	cases/F010.js	[3,2,6]	Значение arguments	Контроль обычной функции с arguments.
+S001	Строки и Unicode	feature	value	10000	cases/S001.js	"level 3"	Шаблонная строка	Проверяется подстановка выражения.
+S002	Строки и Unicode	feature	value	10000	cases/S002.js	"first\nsecond"	Многострочный шаблон	Перенос строки должен сохраниться.
+S003	Строки и Unicode	feature	value	10000	cases/S003.js	"a6b"	Tagged template	Функция получает сегменты шаблона и подстановки.
+S004	Строки и Unicode	feature	value	10000	cases/S004.js	[true,true,true]	startsWith endsWith includes	Наличие и работа методов поиска.
+S005	Строки и Unicode	feature	value	10000	cases/S005.js	"ababab"	repeat	Повторение строки.
+S006	Строки и Unicode	core	value	10000	cases/S006.js	"Привет, Delphi"	Кириллица и UTF16	Полный круг UTF8 файл → UTF16 Delphi → JSRT → UTF16 → UTF8 отчёт.
+S007	Строки и Unicode	feature	value	10000	cases/S007.js	[2,128640,true]	Суррогатная пара	Длина в UTF16 и кодовая точка имеют разные смыслы.
+S008	Строки и Unicode	feature	value	10000	cases/S008.js	2	Итерация Unicode строки	Итератор строки объединяет суррогатную пару.
+S009	Строки и Unicode	core	value	10000	cases/S009.js	["x",0]	trim и пустая строка	Удаление пробельных символов.
+S010	Строки и Unicode	core	value	10000	cases/S010.js	[3,0]	Нулевой символ в строке	Передача значений с нулевым символом не должна обрезаться.
+A001	Массивы	core	value	10000	cases/A001.js	[[4,16,36],56,[1,2,3,4,5,6]]	Полная цепочка filter map reduce	Проверяются промежуточный массив, сумма и неизменность исходного.
+A002	Массивы	core	value	10000	cases/A002.js	9	reduce пустого массива с начальным значением	Начальное значение возвращается без вызова callback.
+A003	Массивы	core	throw:TypeError	10000	cases/A003.js	TypeError	reduce пустого массива без начального значения	Ожидаемое исключение является успешным результатом отрицательного теста.
+A004	Массивы	core	value	10000	cases/A004.js	[3,1,false,true]	Пропуски в массиве	map не вызывает callback для отсутствующих элементов.
+A005	Массивы	feature	value	10000	cases/A005.js	[5,1]	find и findIndex	Поиск значения и индекса.
+A006	Массивы	feature	value	10000	cases/A006.js	[6,12]	Array.from с преобразованием	Преобразование array-like и map callback.
+A007	Массивы	feature	value	10000	cases/A007.js	[[3],3]	Array.of	Один аргумент имеет разный смысл у Array.of и Array.
+A008	Массивы	feature	value	10000	cases/A008.js	[[1,3,4,4],[0,7,7]]	fill и copyWithin	Проверяются изменения элементов и границы диапазона.
+A009	Массивы	feature	value	10000	cases/A009.js	[true,true,true]	some и every	Включён пограничный случай пустого массива.
+A010	Массивы	feature	value	10000	cases/A010.js	[0,1,2,3]	Spread массива	Разворачивание массива при создании нового.
+A011	Массивы	feature	value	10000	cases/A011.js	[1,3,[4,5]]	Деструктуризация массива	Пропуск элемента и остаток массива.
+A012	Массивы	core	value	10000	cases/A012.js	[1,2,10]	Сортировка с компаратором	Без числового компаратора результат был бы другим.
+O001	Объекты и свойства	feature	value	10000	cases/O001.js	["Ada",3]	Деструктуризация объекта	Переименование и значение по умолчанию.
+O002	Объекты и свойства	feature	value	10000	cases/O002.js	8	Сокращённая запись свойств	Сокращённое поле и метод объекта.
+O003	Объекты и свойства	feature	value	10000	cases/O003.js	75	Вычисляемое имя свойства	Имя свойства вычисляется из выражения.
+O004	Объекты и свойства	feature	value	10000	cases/O004.js	{"a":3,"b":2}	Object.assign	Поздний источник заменяет совпадающее поле.
+O005	Объекты и свойства	feature	value	10000	cases/O005.js	[true,false,false,true]	Object.is	Отличия Object.is от ===.
+O006	Объекты и свойства	core	value	10000	cases/O006.js	6	Getter и setter	Вызов аксессоров свойства.
+O007	Объекты и свойства	core	throw:TypeError	10000	cases/O007.js	TypeError	Запрет записи после freeze	В строгом режиме изменение frozen свойства вызывает ошибку.
+O008	Объекты и свойства	core	value	10000	cases/O008.js	[7,0]	Дескриптор свойства	Не перечисляемое свойство сохраняет значение.
+O009	Объекты и свойства	core	value	10000	cases/O009.js	[3,false,["y"]]	Прототип	Унаследованное поле отличается от собственного.
+O010	Объекты и свойства	feature	value	10000	cases/O010.js	9	Установка прототипа	Отдельная проверка Object.setPrototypeOf.
+C001	Классы	feature	value	10000	cases/C001.js	8	Класс и конструктор	Создание экземпляра и вызов метода.
+C002	Классы	feature	value	10000	cases/C002.js	9	Наследование и super	Конструктор и метод базового класса.
+C003	Классы	feature	value	10000	cases/C003.js	[42,"undefined"]	Статический метод	Статический метод принадлежит классу.
+C004	Классы	feature	value	10000	cases/C004.js	8	Аксессоры класса	Getter и setter в class.
+C005	Классы	feature	throw:TypeError	10000	cases/C005.js	TypeError	Класс нельзя вызвать без new	Проверяется поведение класса при неверном вызове.
+C006	Классы	feature	value	10000	cases/C006.js	[true,true]	instanceof при наследовании	Экземпляр связан с обеими ступенями прототипа.
+C007	Классы	feature	throw:ReferenceError	10000	cases/C007.js	ReferenceError	this до super	Отрицательный тест порядка инициализации наследника.
+M001	Map Set и слабые коллекции	feature	value	10000	cases/M001.js	[3,2,true]	Изменение Map	Запись, обновление и размер.
+M002	Map Set и слабые коллекции	feature	value	10000	cases/M002.js	["b","a"]	Порядок обхода Map	Обход следует порядку вставки.
+M003	Map Set и слабые коллекции	feature	value	10000	cases/M003.js	[2,1,2]	Ключи Map являются объектами	Разные объекты не сливаются в один ключ.
+M004	Map Set и слабые коллекции	feature	value	10000	cases/M004.js	[true,0]	Удаление и clear	Проверяются оба способа удаления.
+M005	Map Set и слабые коллекции	feature	value	10000	cases/M005.js	[2,["fire","ice"]]	Уникальность Set	Повтор устраняется, порядок сохраняется.
+M006	Map Set и слабые коллекции	feature	value	10000	cases/M006.js	[2,true]	NaN и нули в Set	Коллекция использует SameValueZero.
+M007	Map Set и слабые коллекции	feature	value	10000	cases/M007.js	[9,true,"undefined"]	WeakMap	Функциональность WeakMap; сборка мусора не оценивается.
+M008	Map Set и слабые коллекции	feature	throw:TypeError	10000	cases/M008.js	TypeError	WeakMap отвергает числовой ключ	Обычное число не является допустимым слабым ключом.
+M009	Map Set и слабые коллекции	feature	value	10000	cases/M009.js	[true,true,false]	WeakSet	Добавление и удаление объекта.
+P001	Symbol Proxy и Reflect	feature	value	10000	cases/P001.js	false	Уникальные Symbol	Одинаковое описание не делает символы одинаковыми.
+P002	Symbol Proxy и Reflect	feature	value	10000	cases/P002.js	[true,"x"]	Реестр Symbol.for	Глобальный реестр и обратный поиск.
+P003	Symbol Proxy и Reflect	feature	value	10000	cases/P003.js	[1,1,99]	Символьные ключи доступны рефлексии	Symbol не делает поле секретным.
+P004	Symbol Proxy и Reflect	feature	value	10000	cases/P004.js	8	Ловушка get	Перехват чтения свойства.
+P005	Symbol Proxy и Reflect	feature	value	10000	cases/P005.js	[4,75]	Строгий валидатор hp	Исправляет пропуск NaN и Infinity из исходного примера.
+P006	Symbol Proxy и Reflect	feature	value	10000	cases/P006.js	[true,true]	Ограничение исходного валидатора	Контрольный тест показывает, почему исходное условие недостаточно.
+P007	Symbol Proxy и Reflect	feature	throw:TypeError	10000	cases/P007.js	TypeError	Отозванный Proxy	После revoke чтение должно завершиться ошибкой.
+P008	Symbol Proxy и Reflect	feature	value	10000	cases/P008.js	[2,"symbol"]	Reflect.ownKeys	Возвращаются строковые и символьные ключи.
+P009	Symbol Proxy и Reflect	feature	value	10000	cases/P009.js	6	Reflect.apply	Вызов функции с заданным this.
+I001	Итераторы и генераторы	feature	value	10000	cases/I001.js	[101,102,103]	Генератор выдаёт значения	Проверяется последовательность через протокол итерации.
+I002	Итераторы и генераторы	feature	value	10000	cases/I002.js	[{"value":1,"done":false},{"value":9,"done":true},{"done":true}]	Завершение генератора	Проверяется done, return и повторный next после завершения.
+I003	Итераторы и генераторы	feature	value	10000	cases/I003.js	14	Передача в next	Аргумент next становится результатом yield.
+I004	Итераторы и генераторы	feature	value	10000	cases/I004.js	[1,2,3]	Делегирование yield star	yield* делегирует обход другому iterable.
+I005	Итераторы и генераторы	feature	value	10000	cases/I005.js	[6,8,10]	for of	Отдельная проверка for...of.
+I006	Итераторы и генераторы	feature	value	10000	cases/I006.js	[1,2,3]	Пользовательский итератор	Проверяется ручная реализация iterator protocol.
+I007	Итераторы и генераторы	feature	value	10000	cases/I007.js	true	Закрытие итератора при break	for...of вызывает return при досрочном выходе.
+I008	Итераторы и генераторы	feature	value	10000	cases/I008.js	[{"value":2,"done":false},{"value":9,"done":true}]	return генератора	Выполнение finally при досрочном завершении.
+T001	Бинарные данные	feature	value	10000	cases/T001.js	[true,3,[10,25,30]]	Uint8Array чтение и запись	Полная проверка всех элементов.
+T002	Бинарные данные	feature	value	10000	cases/T002.js	[0,255,1]	Преобразование Uint8Array	Переполнение, отрицательное значение и дробная часть.
+T003	Бинарные данные	feature	value	10000	cases/T003.js	[9,4]	Общий ArrayBuffer	Представления видят один и тот же буфер.
+T004	Бинарные данные	feature	value	10000	cases/T004.js	[18,52]	DataView порядок байтов	Проверяется явно заданный big-endian.
+T005	Бинарные данные	feature	value	10000	cases/T005.js	[1,8,3]	subarray разделяет память	Изменение view отражается в исходном массиве.
+T006	Бинарные данные	feature	value	10000	cases/T006.js	[1,2,3]	slice копирует память	Копия не меняет исходный буфер.
+T007	Бинарные данные	feature	throw:RangeError	10000	cases/T007.js	RangeError	DataView за границей	Выход за диапазон обрабатывается исключением.
+T008	Бинарные данные	feature	value	10000	cases/T008.js	[8,3.75]	Float64Array	Размер элемента не зависит от Win32 или Win64.
+J001	JSON	core	value	10000	cases/J001.js	{"engine":"ChakraCore","working":true,"tests":13}	Сериализация и восстановление	Контроль типов простого объекта.
+J002	JSON	core	value	10000	cases/J002.js	true	Unicode и экранирование JSON	Переносы, кавычки и обратный слеш не теряются.
+J003	JSON	core	throw:SyntaxError	10000	cases/J003.js	SyntaxError	Некорректный JSON	Парсер обязан отвергнуть повреждённый JSON.
+J004	JSON	core	throw:TypeError	10000	cases/J004.js	TypeError	Циклическая ссылка	Циклические структуры без преобразователя не сериализуются.
+J005	JSON	core	value	10000	cases/J005.js	["{\"y\":1}","[null,1]"]	undefined в JSON	Поля объекта и элементы массива обрабатываются по-разному.
+J006	JSON	core	value	10000	cases/J006.js	"[null,null,null]"	NaN и Infinity в JSON	Специальные числа становятся null.
+J007	JSON	core	value	10000	cases/J007.js	6	Функция reviver	Преобразование значения при восстановлении.
+J008	JSON	core	value	10000	cases/J008.js	"{\"x\":7}"	Метод toJSON	Настройка сериализованного представления.
+E001	Исключения и ошибки	core	value	10000	cases/E001.js	["TypeError","demo",true]	Перехват TypeError	Контроль вручную созданной ошибки.
+E002	Исключения и ошибки	core	throw:TypeError	10000	cases/E002.js	TypeError	Автоматический TypeError	В отличие от исходного примера ошибку порождает операция.
+E003	Исключения и ошибки	core	throw:ReferenceError	10000	cases/E003.js	ReferenceError	Автоматический ReferenceError	Обращение к неизвестному идентификатору.
+E004	Исключения и ошибки	core	throw:RangeError	10000	cases/E004.js	RangeError	RangeError массива	Недопустимая длина массива.
+E005	Исключения и ошибки	core	throw:SyntaxError	10000	cases/E005.js	SyntaxError	SyntaxError исходного файла	Проверяется ошибка разбора отдельного файла.
+E006	Исключения и ошибки	core	value	10000	cases/E006.js	[1,2,3]	Выполнение finally	Порядок try, catch и finally.
+E007	Исключения и ошибки	core	value	10000	cases/E007.js	"inside"	Ошибка пересекает границу функции	Ошибка передаётся вызывающему коду.
+E008	Исключения и ошибки	host	recovery	10000	cases/E008.js	42	Сброс состояния ошибки JSRT	После JsGetAndClearException выполняется второй сценарий return 6*7 в том же контексте.
+N001	Числа Math даты и RegExp	feature	value	10000	cases/N001.js	[true,false,false,false]	Number.isFinite без приведения	Строгое различение числа и строки.
+N002	Числа Math даты и RegExp	feature	value	10000	cases/N002.js	[true,false,false]	Number.isInteger	Целое число и пограничные значения.
+N003	Числа Math даты и RegExp	feature	value	10000	cases/N003.js	[9007199254740991,true,false]	Безопасные целые	Граница точного представления целых Number.
+N004	Числа Math даты и RegExp	feature	value	10000	cases/N004.js	[-2,-1,-5]	Math.trunc sign imul	Проверка расширений Math.
+N005	Числа Math даты и RegExp	core	value	10000	cases/N005.js	[2020,0,2,"2020-01-02T03:04:05.000Z"]	Date UTC	Тест не зависит от часового пояса виртуальной машины.
+N006	Числа Math даты и RegExp	core	value	10000	cases/N006.js	true	Некорректная дата	Некорректная дата имеет NaN в значении времени.
+N007	Числа Math даты и RegExp	core	value	10000	cases/N007.js	["item","42"]	Группы RegExp	Захваты строковой и числовой части.
+N008	Числа Math даты и RegExp	feature	value	10000	cases/N008.js	true	Флаг unicode	Один символ за пределами BMP в unicode режиме.
+N009	Числа Math даты и RegExp	feature	value	10000	cases/N009.js	["a",2]	Sticky RegExp	Поиск начинается строго с lastIndex.
+Q001	Promise и async await	feature	async	10000	cases/Q001.js	42	Promise.resolve и then	Delphi регистрирует callback и выполняет очередь продолжений.
+Q002	Promise и async await	feature	async	10000	cases/Q002.js	["start","end","then"]	Синхронный код раньше then	Проверяется последовательность, а не только наличие Promise.
+Q003	Promise и async await	feature	async	10000	cases/Q003.js	20	Цепочка Promise	Продолжения могут добавлять новые задачи в ту же очередь.
+Q004	Promise и async await	feature	async	10000	cases/Q004.js	"expected"	Promise rejection и catch	Отклонение обрабатывается внутри JavaScript.
+Q005	Promise и async await	feature	async	10000	cases/Q005.js	[3,1]	Promise.all порядок	Результат сохраняет порядок входов.
+Q006	Promise и async await	feature	async	10000	cases/Q006.js	"first"	Promise.race	Победитель определяется очередью готовых продолжений.
+Q007	Promise и async await	feature	async	10000	cases/Q007.js	8	Тогдаемый объект	Обработка thenable через Promise.resolve.
+Q008	Promise и async await	feature	async	10000	cases/Q008.js	6	async и await	Проверяются синтаксис async/await и обслуживание продолжений.
+Q009	Promise и async await	feature	async	10000	cases/Q009.js	["TypeError","async error"]	Исключение внутри async	Ошибка async функции становится rejected Promise.
+Q010	Promise и async await	host	nopump	10000	cases/Q010.js	"sync"	Контроль без обработки очереди	Продолжение оставлено в очереди намеренно; PASS означает подтверждение необходимости pump.
+H001	Взаимодействие с Delphi хостом	host	value	10000	cases/H001.js	42	Нативная функция hostAdd	JavaScript вызывает callback Delphi, числа передаются через JSRT.
+H002	Взаимодействие с Delphi хостом	host	value	10000	cases/H002.js	3.75	Дробные числа через hostAdd	Double проходит границу языка без округления к Integer.
+H003	Взаимодействие с Delphi хостом	host	throw:TypeError	10000	cases/H003.js	TypeError	Проверка типов в native callback	Delphi создаёт TypeError через JSRT; исключение не пересекает C ABI.
+H004	Взаимодействие с Delphi хостом	host	throw:TypeError	10000	cases/H004.js	TypeError	Проверка количества аргументов callback	Callback корректно учитывает служебный аргумент this.
+H005	Взаимодействие с Delphi хостом	host	gc	10000	cases/H005.js	42	Сборщик мусора и повторное выполнение	После выполнения Delphi вызывает JsCollectGarbage и запускает контроль 6*7.
+H006	Взаимодействие с Delphi хостом	host	value	10000	cases/H006.js	true	Архитектура передана хостом	В отчёте отдельно записывается конкретное значение Win32 или Win64.
+H007	Взаимодействие с Delphi хостом	host	value	10000	cases/H007.js	"undefined"	Независимость окружения теста	Каждый тест имеет отдельный процесс и runtime.
+H008	Взаимодействие с Delphi хостом	host	value	10000	cases/H008.js	7	Создание локального состояния	Состояние этого теста не должно попадать в другой worker.
+H009	Взаимодействие с Delphi хостом	host	watchdog	2500	cases/H009.js	TIMEOUT	Watchdog бесконечного цикла	PASS ставится родителем только после подтверждения входа worker в выполнение сценария.
+ENV01	Границы готового хоста	host	value	10000	cases/ENV01.js	"undefined"	Отсутствие window	PASS подтверждает отсутствие window в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+ENV02	Границы готового хоста	host	value	10000	cases/ENV02.js	"undefined"	Отсутствие document	PASS подтверждает отсутствие document в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+ENV03	Границы готового хоста	host	value	10000	cases/ENV03.js	"undefined"	Отсутствие fetch	PASS подтверждает отсутствие fetch в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+ENV04	Границы готового хоста	host	value	10000	cases/ENV04.js	"undefined"	Отсутствие setTimeout	PASS подтверждает отсутствие setTimeout в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+ENV05	Границы готового хоста	host	value	10000	cases/ENV05.js	"undefined"	Отсутствие require	PASS подтверждает отсутствие require в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+ENV06	Границы готового хоста	host	value	10000	cases/ENV06.js	"undefined"	Отсутствие process	PASS подтверждает отсутствие process в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+ENV07	Границы готового хоста	host	value	10000	cases/ENV07.js	"undefined"	Отсутствие console	PASS подтверждает отсутствие console в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+ENV08	Границы готового хоста	host	value	10000	cases/ENV08.js	"undefined"	Отсутствие XMLHttpRequest	PASS подтверждает отсутствие XMLHttpRequest в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+ENV09	Границы готового хоста	host	value	10000	cases/ENV09.js	"undefined"	Отсутствие localStorage	PASS подтверждает отсутствие localStorage в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+ENV10	Границы готового хоста	host	throw:SyntaxError	10000	cases/ENV10.js	SyntaxError	import нельзя запускать как обычный script	В этом хосте нет загрузчика модулей. Проверяется classic-script режим JSRT.
+X001	Современные возможности вне ES2015	feature	value	10000	cases/X001.js	1024	Оператор возведения в степень	Выявляет поддержку оператора exponentiation.
+X002	Современные возможности вне ES2015	feature	value	10000	cases/X002.js	true	Array.includes и NaN	Отличается от indexOf по обработке NaN.
+X003	Современные возможности вне ES2015	feature	value	10000	cases/X003.js	[[1,2],[["a",1],["b",2]]]	Object.values и entries	Проверка расширений Object.
+X004	Современные возможности вне ES2015	feature	value	10000	cases/X004.js	["007","x.."]	padStart и padEnd	Заполнение строк до нужной длины.
+X005	Современные возможности вне ES2015	feature	value	10000	cases/X005.js	{"b":2,"c":3}	Object rest и spread	Проверка синтаксиса расширений объектов.
+X006	Современные возможности вне ES2015	feature	async	10000	cases/X006.js	7	Promise.finally	Отдельная проверка finally без изменения разрешённого значения.
+X007	Современные возможности вне ES2015	feature	value	10000	cases/X007.js	undefined	Optional chaining	Поддержка ?. проверяется независимо от остальных файлов.
+X008	Современные возможности вне ES2015	feature	value	10000	cases/X008.js	[7,8,0,false]	Nullish coalescing	Оператор ?? не заменяет 0 и false.
+X009	Современные возможности вне ES2015	feature	value	10000	cases/X009.js	"9007199254740993"	BigInt литерал	Точность BigInt не зависит от разрядности EXE.
+X010	Современные возможности вне ES2015	feature	value	10000	cases/X010.js	7	Приватное поле класса	Наличие обычных class не доказывает поддержку #private.
+X011	Современные возможности вне ES2015	feature	value	10000	cases/X011.js	7	Публичное поле класса	Отдельная проверка class fields.
+X012	Современные возможности вне ES2015	feature	value	10000	cases/X012.js	[1,2,3]	Array.flat	Проверка метода flat.
+X013	Современные возможности вне ES2015	feature	value	10000	cases/X013.js	{"a":1,"b":2}	Object.fromEntries	Обратное преобразование записей в объект.
+X014	Современные возможности вне ES2015	feature	value	10000	cases/X014.js	"abc"	Именованные группы RegExp	Проверка синтаксиса named capture groups.
+X015	Современные возможности вне ES2015	feature	value	10000	cases/X015.js	true	Lookbehind RegExp	Синтаксис lookbehind может быть неподдержан.
+X016	Современные возможности вне ES2015	feature	value	10000	cases/X016.js	"1234"	Intl форматирование	Результат зависит от конфигурации Intl в конкретной DLL.
+X017	Современные возможности вне ES2015	feature	value	10000	cases/X017.js	true	Наличие WebAssembly	Проверка поверхности API; выполнение wasm не утверждается.
+X018	Современные возможности вне ES2015	feature	async	10000	cases/X018.js	[{"status":"fulfilled","value":2},{"status":"rejected","reason":"x"}]	Promise.allSettled	Выявляет поддержку allSettled.
+LOAD01	Нагрузка с проверяемым результатом	core	value	20000	cases/LOAD01.js	5000050000	Сумма первых ста тысяч чисел	Проверяет числовой результат; время включает разбор и выполнение, это не чистый benchmark.
+LOAD02	Нагрузка с проверяемым результатом	core	value	20000	cases/LOAD02.js	[50000,0,49999]	Пятьдесят тысяч элементов массива	Проверяется объём, первый и последний элемент.
+LOAD03	Нагрузка с проверяемым результатом	core	value	20000	cases/LOAD03.js	[10000,9999,"item9999"]	JSON десяти тысяч объектов	Проверяется целостность после сериализации.
+LOAD04	Нагрузка с проверяемым результатом	feature	value	20000	cases/LOAD04.js	[10000,19998]	Десять тысяч записей Map	Небольшая функциональная нагрузка на Map.
