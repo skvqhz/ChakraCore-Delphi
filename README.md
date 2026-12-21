@@ -4,8 +4,6 @@
 
 [Репозиторий проекта](https://github.com/skvqhz/ChakraCore-Delphi) · [Исходные файлы](source/)
 
-Для просмотра HTML скачайте эту ветку целиком, распакуйте архив и откройте `report.html`.
-
 **Цель работы.** Подготовить виртуальную машину для выполнения JavaScript из Delphi, подключить библиотеки ChakraCore и собрать приложения ChakraLab и DiscountDemo для Win32 и Win64.
 
 **Содержание**
