@@ -1,0 +1,2803 @@
+ChakraCore Delphi Lab 2.0
+architecture=Win32
+compiler=Delphi CompilerVersion 26.000
+os=Windows reported 6.1 build 7601 Service Pack 1
+system=native_cpu_arch=9; logical_cpu_count=3; pointer_bits=32; wow64=1
+dll=C:\Users\dima\Desktop\ChakraCore_Delphi_DetailedTests_Win32_Win64\ChakraCore_Delphi_Lab\runtime\Win32\ChakraCore.dll
+dll_version=1.11.24.0
+dll_sha256=dddaa550c922d5e14bd5b90b61b5f806b34b1ca420cf1691b0538a047d45062b
+manifest_sha256=2afc028e99bf8d4e2050941e2dafd3c5640227b961217cde5de1c2d2ca5d9c98
+jsrt_memory_limit_mib=128
+max_promise_jobs=10000
+timestamp_local=2026-11-23 11:09:35
+
+PASS=165  FAIL=0  UNSUPPORTED=12  ERROR=0  TIMEOUT=0  HOST_UNAVAILABLE=0  
+
+B001 [PASS] Арифметика и приоритет
+Group: Базовые типы и операторы
+Mode: value; tier: core
+Expected: 14
+Actual: 14
+Execution ms: 0.536; Promise jobs: 0
+Explanation: Умножение выполняется раньше сложения.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// B001 Арифметика и приоритет
+// Умножение выполняется раньше сложения.
+return 2 + 3 * 4;
+
+B002 [PASS] Строгое и нестрогое сравнение
+Group: Базовые типы и операторы
+Mode: value; tier: core
+Expected: [true,false,true,false]
+Actual: [true,false,true,false]
+Execution ms: 1.310; Promise jobs: 0
+Explanation: Преобразование типов применяется только при нестрогом сравнении.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// B002 Строгое и нестрогое сравнение
+// Преобразование типов применяется только при нестрогом сравнении.
+return [1 == "1", 1 === "1", null == undefined, null === undefined];
+
+B003 [PASS] Определение основных типов
+Group: Базовые типы и операторы
+Mode: value; tier: core
+Expected: ["number","string","boolean","undefined","object","function"]
+Actual: ["number","string","boolean","undefined","object","function"]
+Execution ms: 0.903; Promise jobs: 0
+Explanation: Сохраняется историческое значение typeof null.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// B003 Определение основных типов
+// Сохраняется историческое значение typeof null.
+return [typeof 1,typeof "x",typeof true,typeof undefined,typeof null,typeof function(){}];
+
+B004 [PASS] Отрицательный ноль
+Group: Базовые типы и операторы
+Mode: value; tier: core
+Expected: [true,true]
+Actual: [true,true]
+Execution ms: 0.785; Promise jobs: 0
+Explanation: Знак нуля влияет на результат деления.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// B004 Отрицательный ноль
+// Знак нуля влияет на результат деления.
+return [1/0===Infinity,1/(-0)===-Infinity];
+
+B005 [PASS] NaN и конечные числа
+Group: Базовые типы и операторы
+Mode: value; tier: core
+Expected: [true,false,false,true]
+Actual: [true,false,false,true]
+Execution ms: 0.636; Promise jobs: 0
+Explanation: NaN не равен самому себе, Infinity не является конечным.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// B005 NaN и конечные числа
+// NaN не равен самому себе, Infinity не является конечным.
+return [isNaN(NaN),NaN===NaN,isFinite(Infinity),isFinite(12)];
+
+B006 [PASS] Короткое замыкание
+Group: Базовые типы и операторы
+Mode: value; tier: core
+Expected: 0
+Actual: 0
+Execution ms: 0.206; Promise jobs: 0
+Explanation: Правые части логических выражений не выполняются без необходимости.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// B006 Короткое замыкание
+// Правые части логических выражений не выполняются без необходимости.
+var n=0; false && n++; true || n++; return n;
+
+B007 [PASS] Побитовые операции
+Group: Базовые типы и операторы
+Mode: value; tier: core
+Expected: [1,7,4,16,4294967295]
+Actual: [1,7,4,16,4294967295]
+Execution ms: 0.846; Promise jobs: 0
+Explanation: Побитовые операции используют 32-разрядное представление и в Win64.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// B007 Побитовые операции
+// Побитовые операции используют 32-разрядное представление и в Win64.
+return [5&3,5|2,5^1,1<<4,(-1)>>>0];
+
+B008 [PASS] Явное преобразование типов
+Group: Базовые типы и операторы
+Mode: value; tier: core
+Expected: [12.5,"false",false,true]
+Actual: [12.5,"false",false,true]
+Execution ms: 0.674; Promise jobs: 0
+Explanation: Пустая строка ложна, объект массива истинен.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// B008 Явное преобразование типов
+// Пустая строка ложна, объект массива истинен.
+return [Number("12.5"),String(false),Boolean(""),Boolean([])];
+
+B009 [PASS] Точность Number
+Group: Базовые типы и операторы
+Mode: value; tier: core
+Expected: [false,true]
+Actual: [false,true]
+Execution ms: 0.586; Promise jobs: 0
+Explanation: Разрядность EXE не меняет семантику Number и его точность.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// B009 Точность Number
+// Разрядность EXE не меняет семантику Number и его точность.
+return [0.1+0.2===0.3,9007199254740992+1===9007199254740992];
+
+B010 [PASS] Строгий режим и глобальная переменная
+Group: Базовые типы и операторы
+Mode: value; tier: core
+Expected: "ReferenceError"
+Actual: "ReferenceError"
+Execution ms: 0.878; Promise jobs: 0
+Explanation: Необъявленное присваивание запрещено в strict mode.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// B010 Строгий режим и глобальная переменная
+// Необъявленное присваивание запрещено в strict mode.
+"use strict"; try { undeclaredLabVariable=1; } catch(e){ return e.name; } return "no error";
+
+L001 [PASS] Блочная область let
+Group: Области видимости
+Mode: value; tier: feature
+Expected: "outside"
+Actual: "outside"
+Execution ms: 0.456; Promise jobs: 0
+Explanation: Внутреннее let не меняет внешнюю привязку.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// L001 Блочная область let
+// Внутреннее let не меняет внешнюю привязку.
+let a="outside"; { let a="inside"; } return a;
+
+L002 [PASS] Блочная область const
+Group: Области видимости
+Mode: value; tier: feature
+Expected: "undefined"
+Actual: "undefined"
+Execution ms: 0.560; Promise jobs: 0
+Explanation: Имя const недоступно за пределами блока.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// L002 Блочная область const
+// Имя const недоступно за пределами блока.
+{ const local=1; } return typeof local;
+
+L003 [PASS] Повторное присваивание const
+Group: Области видимости
+Mode: throw:TypeError; tier: feature
+Expected: TypeError
+Actual: TypeError
+Execution ms: 0.743; Promise jobs: 0
+Explanation: Проверяется реальный запрет повторного присваивания const.
+Error: TypeError; Assignment to const
+JSRT: 0x00030001; cases\L003.js (3,12)
+TypeError: Assignment to const
+   at Anonymous function (cases\L003.js:4:12)
+   at Anonymous function (cases\L003.js:1:13)
+   at Global code (cases\L003.js:1:2)
+Source:
+// L003 Повторное присваивание const
+// Проверяется реальный запрет повторного присваивания const.
+const x=1; x=2;
+
+L004 [PASS] Объект внутри const изменяем
+Group: Области видимости
+Mode: value; tier: feature
+Expected: 2
+Actual: 2
+Execution ms: 0.401; Promise jobs: 0
+Explanation: Const фиксирует привязку, но не замораживает объект.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// L004 Объект внутри const изменяем
+// Const фиксирует привязку, но не замораживает объект.
+const x={a:1}; x.a=2; return x.a;
+
+L005 [PASS] Временная мёртвая зона
+Group: Области видимости
+Mode: throw:ReferenceError; tier: feature
+Expected: ReferenceError
+Actual: ReferenceError
+Execution ms: 0.491; Promise jobs: 0
+Explanation: Обращение к let до инициализации должно завершиться ошибкой.
+Error: ReferenceError; Use before declaration
+JSRT: 0x00030001; cases\L005.js (3,1)
+ReferenceError: Use before declaration
+   at Anonymous function (cases\L005.js:4:1)
+   at Anonymous function (cases\L005.js:1:13)
+   at Global code (cases\L005.js:1:2)
+Source:
+// L005 Временная мёртвая зона
+// Обращение к let до инициализации должно завершиться ошибкой.
+return x; let x=1;
+
+L006 [PASS] Повторное объявление let
+Group: Области видимости
+Mode: throw:SyntaxError; tier: feature
+Expected: SyntaxError
+Actual: SyntaxError
+Execution ms: 0.873; Promise jobs: 0
+Explanation: Неверный синтаксис проверяется отдельным сценарием.
+Error: SyntaxError; Let/Const redeclaration
+JSRT: 0x00030001; cases\L006.js (4,1)
+SyntaxError: Let/Const redeclaration
+   at Anonymous function (cases\L006.js:5:1)
+   at Anonymous function (cases\L006.js:1:13)
+   at Global code (cases\L006.js:1:2)
+Source:
+// L006 Повторное объявление let
+// Неверный синтаксис проверяется отдельным сценарием.
+try { new Function("let x=1;return x;")(); } catch(e) { var missing=new Error("Valid let declaration is not supported");missing.name="UnsupportedFeature";throw missing; }
+return new Function("let x=1;let x=2;return x;")();
+
+L007 [PASS] Замыкания в цикле let
+Group: Области видимости
+Mode: value; tier: feature
+Expected: [0,1,2]
+Actual: [0,1,2]
+Execution ms: 1.152; Promise jobs: 0
+Explanation: Каждая итерация let имеет собственную привязку.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// L007 Замыкания в цикле let
+// Каждая итерация let имеет собственную привязку.
+var f=[]; for(let i=0;i<3;i++){f.push(function(){return i;});} return f.map(function(x){return x();});
+
+L008 [PASS] Замыкания в цикле var
+Group: Области видимости
+Mode: value; tier: core
+Expected: [3,3,3]
+Actual: [3,3,3]
+Execution ms: 0.595; Promise jobs: 0
+Explanation: Контрольный пример отличает var от let.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// L008 Замыкания в цикле var
+// Контрольный пример отличает var от let.
+var f=[]; for(var i=0;i<3;i++){f.push(function(){return i;});} return f.map(function(x){return x();});
+
+F001 [PASS] Замыкание счётчика
+Group: Функции и вызовы
+Mode: value; tier: core
+Expected: [5,6,7]
+Actual: [5,6,7]
+Execution ms: 2.970; Promise jobs: 0
+Explanation: Состояние сохраняется между вызовами.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// F001 Замыкание счётчика
+// Состояние сохраняется между вызовами.
+function counter(){var n=4;return function(){return ++n;};} var c=counter();return [c(),c(),c()];
+
+F002 [PASS] Значение параметра по умолчанию
+Group: Функции и вызовы
+Mode: value; tier: feature
+Expected: [7,7,null,3]
+Actual: [7,7,null,3]
+Execution ms: 1.909; Promise jobs: 0
+Explanation: Проверяются отсутствие аргумента, undefined, null и явное число.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// F002 Значение параметра по умолчанию
+// Проверяются отсутствие аргумента, undefined, null и явное число.
+function f(x=7){return x;} return [f(),f(undefined),f(null),f(3)];
+
+F003 [PASS] Rest параметры
+Group: Функции и вызовы
+Mode: value; tier: feature
+Expected: [0,6]
+Actual: [0,6]
+Execution ms: 0.573; Promise jobs: 0
+Explanation: Проверяются пустой и непустой списки аргументов.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// F003 Rest параметры
+// Проверяются пустой и непустой списки аргументов.
+function sum(...xs){return xs.reduce(function(a,b){return a+b;},0);} return [sum(),sum(1,2,3)];
+
+F004 [PASS] Стрелочная функция
+Group: Функции и вызовы
+Mode: value; tier: feature
+Expected: 12
+Actual: 12
+Execution ms: 0.438; Promise jobs: 0
+Explanation: Изолированная проверка стрелочного синтаксиса.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// F004 Стрелочная функция
+// Изолированная проверка стрелочного синтаксиса.
+var twice=x=>x*2; return twice(6);
+
+F005 [PASS] Лексический this у стрелки
+Group: Функции и вызовы
+Mode: value; tier: feature
+Expected: 9
+Actual: 9
+Execution ms: 0.576; Promise jobs: 0
+Explanation: В отличие от исходного примера проверяется захват this.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// F005 Лексический this у стрелки
+// В отличие от исходного примера проверяется захват this.
+var o={n:9,f:function(){return (()=>this.n)();}};return o.f();
+
+F006 [PASS] Стрелка не является конструктором
+Group: Функции и вызовы
+Mode: throw:TypeError; tier: feature
+Expected: TypeError
+Actual: TypeError
+Execution ms: 0.746; Promise jobs: 0
+Explanation: new не должен создавать экземпляр стрелочной функции.
+Error: TypeError; Function is not a constructor
+JSRT: 0x00030001; cases\F006.js (3,14)
+TypeError: Function is not a constructor
+   at Anonymous function (cases\F006.js:4:14)
+   at Anonymous function (cases\F006.js:1:13)
+   at Global code (cases\F006.js:1:2)
+Source:
+// F006 Стрелка не является конструктором
+// new не должен создавать экземпляр стрелочной функции.
+var f=()=>1; return new f();
+
+F007 [PASS] Spread при вызове
+Group: Функции и вызовы
+Mode: value; tier: feature
+Expected: 6
+Actual: 6
+Execution ms: 1.079; Promise jobs: 0
+Explanation: Spread проверяется отдельно от rest.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// F007 Spread при вызове
+// Spread проверяется отдельно от rest.
+function f(a,b,c){return a+b+c;} return f(...[1,2,3]);
+
+F008 [PASS] bind call и apply
+Group: Функции и вызовы
+Mode: value; tier: core
+Expected: [6,9,12]
+Actual: [6,9,12]
+Execution ms: 0.779; Promise jobs: 0
+Explanation: Проверяется передача this и аргументов.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// F008 bind call и apply
+// Проверяется передача this и аргументов.
+function f(a,b){return this.n+a+b;} return [f.call({n:1},2,3),f.apply({n:2},[3,4]),f.bind({n:3},4)(5)];
+
+F009 [PASS] Рекурсия
+Group: Функции и вызовы
+Mode: value; tier: core
+Expected: 5040
+Actual: 5040
+Execution ms: 0.747; Promise jobs: 0
+Explanation: Рекурсивные вызовы с конечной глубиной.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// F009 Рекурсия
+// Рекурсивные вызовы с конечной глубиной.
+function fact(n){return n<2?1:n*fact(n-1);} return fact(7);
+
+F010 [PASS] Значение arguments
+Group: Функции и вызовы
+Mode: value; tier: core
+Expected: [3,2,6]
+Actual: [3,2,6]
+Execution ms: 0.973; Promise jobs: 0
+Explanation: Контроль обычной функции с arguments.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// F010 Значение arguments
+// Контроль обычной функции с arguments.
+function f(){return [arguments.length,arguments[0],arguments[2]];} return f(2,4,6);
+
+S001 [PASS] Шаблонная строка
+Group: Строки и Unicode
+Mode: value; tier: feature
+Expected: "level 3"
+Actual: "level 3"
+Execution ms: 0.368; Promise jobs: 0
+Explanation: Проверяется подстановка выражения.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// S001 Шаблонная строка
+// Проверяется подстановка выражения.
+var x=3; return `level ${x}`;
+
+S002 [PASS] Многострочный шаблон
+Group: Строки и Unicode
+Mode: value; tier: feature
+Expected: "first\nsecond"
+Actual: "first\nsecond"
+Execution ms: 0.262; Promise jobs: 0
+Explanation: Перенос строки должен сохраниться.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// S002 Многострочный шаблон
+// Перенос строки должен сохраниться.
+return `first
+second`;
+
+S003 [PASS] Tagged template
+Group: Строки и Unicode
+Mode: value; tier: feature
+Expected: "a6b"
+Actual: "a6b"
+Execution ms: 1.437; Promise jobs: 0
+Explanation: Функция получает сегменты шаблона и подстановки.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// S003 Tagged template
+// Функция получает сегменты шаблона и подстановки.
+function tag(s,x){return s[0]+(x*2)+s[1];} return tag`a${3}b`;
+
+S004 [PASS] startsWith endsWith includes
+Group: Строки и Unicode
+Mode: value; tier: feature
+Expected: [true,true,true]
+Actual: [true,true,true]
+Execution ms: 0.974; Promise jobs: 0
+Explanation: Наличие и работа методов поиска.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// S004 startsWith endsWith includes
+// Наличие и работа методов поиска.
+if(!(typeof String.prototype.endsWith==="function" && typeof String.prototype.includes==="function" && typeof String.prototype.startsWith==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return ["abcdef".startsWith("ab"),"abcdef".endsWith("ef"),"abcdef".includes("cd")];
+
+S005 [PASS] repeat
+Group: Строки и Unicode
+Mode: value; tier: feature
+Expected: "ababab"
+Actual: "ababab"
+Execution ms: 0.345; Promise jobs: 0
+Explanation: Повторение строки.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// S005 repeat
+// Повторение строки.
+if(!(typeof String.prototype.repeat==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return "ab".repeat(3);
+
+S006 [PASS] Кириллица и UTF16
+Group: Строки и Unicode
+Mode: value; tier: core
+Expected: "Привет, Delphi"
+Actual: "Привет, Delphi"
+Execution ms: 0.229; Promise jobs: 0
+Explanation: Полный круг UTF8 файл → UTF16 Delphi → JSRT → UTF16 → UTF8 отчёт.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// S006 Кириллица и UTF16
+// Полный круг UTF8 файл → UTF16 Delphi → JSRT → UTF16 → UTF8 отчёт.
+return "Привет, Delphi";
+
+S007 [PASS] Суррогатная пара
+Group: Строки и Unicode
+Mode: value; tier: feature
+Expected: [2,128640,true]
+Actual: [2,128640,true]
+Execution ms: 0.788; Promise jobs: 0
+Explanation: Длина в UTF16 и кодовая точка имеют разные смыслы.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// S007 Суррогатная пара
+// Длина в UTF16 и кодовая точка имеют разные смыслы.
+if(!(typeof String.fromCodePoint==="function" && typeof String.prototype.codePointAt==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var s="🚀"; return [s.length,s.codePointAt(0),String.fromCodePoint(0x1F680)===s];
+
+S008 [PASS] Итерация Unicode строки
+Group: Строки и Unicode
+Mode: value; tier: feature
+Expected: 2
+Actual: 2
+Execution ms: 0.318; Promise jobs: 0
+Explanation: Итератор строки объединяет суррогатную пару.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// S008 Итерация Unicode строки
+// Итератор строки объединяет суррогатную пару.
+if(!(typeof Array.from==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return Array.from("A🚀").length;
+
+S009 [PASS] trim и пустая строка
+Group: Строки и Unicode
+Mode: value; tier: core
+Expected: ["x",0]
+Actual: ["x",0]
+Execution ms: 0.764; Promise jobs: 0
+Explanation: Удаление пробельных символов.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// S009 trim и пустая строка
+// Удаление пробельных символов.
+return ["  x \r\n".trim(),"".length];
+
+S010 [PASS] Нулевой символ в строке
+Group: Строки и Unicode
+Mode: value; tier: core
+Expected: [3,0]
+Actual: [3,0]
+Execution ms: 1.262; Promise jobs: 0
+Explanation: Передача значений с нулевым символом не должна обрезаться.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// S010 Нулевой символ в строке
+// Передача значений с нулевым символом не должна обрезаться.
+return ["a\u0000b".length,"a\u0000b".charCodeAt(1)];
+
+A001 [PASS] Полная цепочка filter map reduce
+Group: Массивы
+Mode: value; tier: core
+Expected: [[4,16,36],56,[1,2,3,4,5,6]]
+Actual: [[4,16,36],56,[1,2,3,4,5,6]]
+Execution ms: 1.403; Promise jobs: 0
+Explanation: Проверяются промежуточный массив, сумма и неизменность исходного.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// A001 Полная цепочка filter map reduce
+// Проверяются промежуточный массив, сумма и неизменность исходного.
+var src=[1,2,3,4,5,6]; var out=src.filter(function(x){return x%2===0;}).map(function(x){return x*x;});return [out,out.reduce(function(a,b){return a+b;},0),src];
+
+A002 [PASS] reduce пустого массива с начальным значением
+Group: Массивы
+Mode: value; tier: core
+Expected: 9
+Actual: 9
+Execution ms: 1.070; Promise jobs: 0
+Explanation: Начальное значение возвращается без вызова callback.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// A002 reduce пустого массива с начальным значением
+// Начальное значение возвращается без вызова callback.
+return [].reduce(function(a,b){return a+b;},9);
+
+A003 [PASS] reduce пустого массива без начального значения
+Group: Массивы
+Mode: throw:TypeError; tier: core
+Expected: TypeError
+Actual: TypeError
+Execution ms: 1.269; Promise jobs: 0
+Explanation: Ожидаемое исключение является успешным результатом отрицательного теста.
+Error: TypeError; Object doesn't support this action
+JSRT: 0x00030001; cases\A003.js (3,1)
+TypeError: Object doesn't support this action
+   at Anonymous function (cases\A003.js:4:1)
+   at Anonymous function (cases\A003.js:1:13)
+   at Global code (cases\A003.js:1:2)
+Source:
+// A003 reduce пустого массива без начального значения
+// Ожидаемое исключение является успешным результатом отрицательного теста.
+return [].reduce(function(a,b){return a+b;});
+
+A004 [PASS] Пропуски в массиве
+Group: Массивы
+Mode: value; tier: core
+Expected: [3,1,false,true]
+Actual: [3,1,false,true]
+Execution ms: 1.057; Promise jobs: 0
+Explanation: map не вызывает callback для отсутствующих элементов.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// A004 Пропуски в массиве
+// map не вызывает callback для отсутствующих элементов.
+var a=[]; a[2]=3; var calls=0; a.map(function(x){calls++;return x;}); return [a.length,calls,0 in a,2 in a];
+
+A005 [PASS] find и findIndex
+Group: Массивы
+Mode: value; tier: feature
+Expected: [5,1]
+Actual: [5,1]
+Execution ms: 1.019; Promise jobs: 0
+Explanation: Поиск значения и индекса.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// A005 find и findIndex
+// Поиск значения и индекса.
+if(!(typeof Array.prototype.find==="function" && typeof Array.prototype.findIndex==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var a=[2,5,8];return [a.find(x=>x>4),a.findIndex(x=>x>4)];
+
+A006 [PASS] Array.from с преобразованием
+Group: Массивы
+Mode: value; tier: feature
+Expected: [6,12]
+Actual: [6,12]
+Execution ms: 1.387; Promise jobs: 0
+Explanation: Преобразование array-like и map callback.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// A006 Array.from с преобразованием
+// Преобразование array-like и map callback.
+if(!(typeof Array.from==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return Array.from({0:2,1:4,length:2},x=>x*3);
+
+A007 [PASS] Array.of
+Group: Массивы
+Mode: value; tier: feature
+Expected: [[3],3]
+Actual: [[3],3]
+Execution ms: 0.816; Promise jobs: 0
+Explanation: Один аргумент имеет разный смысл у Array.of и Array.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// A007 Array.of
+// Один аргумент имеет разный смысл у Array.of и Array.
+if(!(typeof Array.of==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return [Array.of(3),new Array(3).length];
+
+A008 [PASS] fill и copyWithin
+Group: Массивы
+Mode: value; tier: feature
+Expected: [[1,3,4,4],[0,7,7]]
+Actual: [[1,3,4,4],[0,7,7]]
+Execution ms: 0.867; Promise jobs: 0
+Explanation: Проверяются изменения элементов и границы диапазона.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// A008 fill и copyWithin
+// Проверяются изменения элементов и границы диапазона.
+if(!(typeof Array.prototype.copyWithin==="function" && typeof Array.prototype.fill==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var a=[1,2,3,4];a.copyWithin(1,2);return [a,[0,0,0].fill(7,1)];
+
+A009 [PASS] some и every
+Group: Массивы
+Mode: value; tier: feature
+Expected: [true,true,true]
+Actual: [true,true,true]
+Execution ms: 0.704; Promise jobs: 0
+Explanation: Включён пограничный случай пустого массива.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// A009 some и every
+// Включён пограничный случай пустого массива.
+return [[1,2,3].some(x=>x>2),[1,2,3].every(x=>x>0),[].every(x=>false)];
+
+A010 [PASS] Spread массива
+Group: Массивы
+Mode: value; tier: feature
+Expected: [0,1,2,3]
+Actual: [0,1,2,3]
+Execution ms: 1.292; Promise jobs: 0
+Explanation: Разворачивание массива при создании нового.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// A010 Spread массива
+// Разворачивание массива при создании нового.
+var a=[1,2];return [0,...a,3];
+
+A011 [PASS] Деструктуризация массива
+Group: Массивы
+Mode: value; tier: feature
+Expected: [1,3,[4,5]]
+Actual: [1,3,[4,5]]
+Execution ms: 0.706; Promise jobs: 0
+Explanation: Пропуск элемента и остаток массива.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// A011 Деструктуризация массива
+// Пропуск элемента и остаток массива.
+var [a,,c,...tail]=[1,2,3,4,5];return [a,c,tail];
+
+A012 [PASS] Сортировка с компаратором
+Group: Массивы
+Mode: value; tier: core
+Expected: [1,2,10]
+Actual: [1,2,10]
+Execution ms: 0.675; Promise jobs: 0
+Explanation: Без числового компаратора результат был бы другим.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// A012 Сортировка с компаратором
+// Без числового компаратора результат был бы другим.
+return [10,2,1].sort(function(a,b){return a-b;});
+
+O001 [PASS] Деструктуризация объекта
+Group: Объекты и свойства
+Mode: value; tier: feature
+Expected: ["Ada",3]
+Actual: ["Ada",3]
+Execution ms: 0.498; Promise jobs: 0
+Explanation: Переименование и значение по умолчанию.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// O001 Деструктуризация объекта
+// Переименование и значение по умолчанию.
+var {name:n,level=3}={name:"Ada"};return [n,level];
+
+O002 [PASS] Сокращённая запись свойств
+Group: Объекты и свойства
+Mode: value; tier: feature
+Expected: 8
+Actual: 8
+Execution ms: 0.251; Promise jobs: 0
+Explanation: Сокращённое поле и метод объекта.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// O002 Сокращённая запись свойств
+// Сокращённое поле и метод объекта.
+var x=4;var o={x,twice(){return this.x*2;}};return o.twice();
+
+O003 [PASS] Вычисляемое имя свойства
+Group: Объекты и свойства
+Mode: value; tier: feature
+Expected: 75
+Actual: 75
+Execution ms: 0.217; Promise jobs: 0
+Explanation: Имя свойства вычисляется из выражения.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// O003 Вычисляемое имя свойства
+// Имя свойства вычисляется из выражения.
+var k="hp";return ({[k]:75}).hp;
+
+O004 [PASS] Object.assign
+Group: Объекты и свойства
+Mode: value; tier: feature
+Expected: {"a":3,"b":2}
+Actual: {"a":3,"b":2}
+Execution ms: 0.326; Promise jobs: 0
+Explanation: Поздний источник заменяет совпадающее поле.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// O004 Object.assign
+// Поздний источник заменяет совпадающее поле.
+if(!(typeof Object.assign==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return Object.assign({a:1},{b:2},{a:3});
+
+O005 [PASS] Object.is
+Group: Объекты и свойства
+Mode: value; tier: feature
+Expected: [true,false,false,true]
+Actual: [true,false,false,true]
+Execution ms: 0.576; Promise jobs: 0
+Explanation: Отличия Object.is от ===.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// O005 Object.is
+// Отличия Object.is от ===.
+if(!(typeof Object.is==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return [Object.is(NaN,NaN),Object.is(0,-0),NaN===NaN,0===-0];
+
+O006 [PASS] Getter и setter
+Group: Объекты и свойства
+Mode: value; tier: core
+Expected: 6
+Actual: 6
+Execution ms: 0.364; Promise jobs: 0
+Explanation: Вызов аксессоров свойства.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// O006 Getter и setter
+// Вызов аксессоров свойства.
+var o={_n:0,get n(){return this._n;},set n(v){this._n=v*2;}};o.n=3;return o.n;
+
+O007 [PASS] Запрет записи после freeze
+Group: Объекты и свойства
+Mode: throw:TypeError; tier: core
+Expected: TypeError
+Actual: TypeError
+Execution ms: 0.567; Promise jobs: 0
+Explanation: В строгом режиме изменение frozen свойства вызывает ошибку.
+Error: TypeError; Assignment to read-only properties is not allowed in strict mode
+JSRT: 0x00030001; cases\O007.js (3,41)
+TypeError: Assignment to read-only properties is not allowed in strict mode
+   at Anonymous function (cases\O007.js:4:41)
+   at Anonymous function (cases\O007.js:1:13)
+   at Global code (cases\O007.js:1:2)
+Source:
+// O007 Запрет записи после freeze
+// В строгом режиме изменение frozen свойства вызывает ошибку.
+"use strict";var o=Object.freeze({x:1});o.x=2;
+
+O008 [PASS] Дескриптор свойства
+Group: Объекты и свойства
+Mode: value; tier: core
+Expected: [7,0]
+Actual: [7,0]
+Execution ms: 0.779; Promise jobs: 0
+Explanation: Не перечисляемое свойство сохраняет значение.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// O008 Дескриптор свойства
+// Не перечисляемое свойство сохраняет значение.
+var o={};Object.defineProperty(o,"x",{value:7,enumerable:false});return [o.x,Object.keys(o).length];
+
+O009 [PASS] Прототип
+Group: Объекты и свойства
+Mode: value; tier: core
+Expected: [3,false,["y"]]
+Actual: [3,false,["y"]]
+Execution ms: 1.193; Promise jobs: 0
+Explanation: Унаследованное поле отличается от собственного.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// O009 Прототип
+// Унаследованное поле отличается от собственного.
+var p={x:3};var o=Object.create(p);o.y=4;return [o.x,o.hasOwnProperty("x"),Object.keys(o)];
+
+O010 [PASS] Установка прототипа
+Group: Объекты и свойства
+Mode: value; tier: feature
+Expected: 9
+Actual: 9
+Execution ms: 0.371; Promise jobs: 0
+Explanation: Отдельная проверка Object.setPrototypeOf.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// O010 Установка прототипа
+// Отдельная проверка Object.setPrototypeOf.
+if(!(typeof Object.setPrototypeOf==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var o={};Object.setPrototypeOf(o,{x:9});return o.x;
+
+C001 [PASS] Класс и конструктор
+Group: Классы
+Mode: value; tier: feature
+Expected: 8
+Actual: 8
+Execution ms: 0.576; Promise jobs: 0
+Explanation: Создание экземпляра и вызов метода.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// C001 Класс и конструктор
+// Создание экземпляра и вызов метода.
+class A{constructor(x){this.x=x;}value(){return this.x;}}return new A(8).value();
+
+C002 [PASS] Наследование и super
+Group: Классы
+Mode: value; tier: feature
+Expected: 9
+Actual: 9
+Execution ms: 0.623; Promise jobs: 0
+Explanation: Конструктор и метод базового класса.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// C002 Наследование и super
+// Конструктор и метод базового класса.
+class A{constructor(x){this.x=x;}value(){return this.x;}}class B extends A{constructor(x){super(x);}value(){return super.value()+1;}}return new B(8).value();
+
+C003 [PASS] Статический метод
+Group: Классы
+Mode: value; tier: feature
+Expected: [42,"undefined"]
+Actual: [42,"undefined"]
+Execution ms: 0.613; Promise jobs: 0
+Explanation: Статический метод принадлежит классу.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// C003 Статический метод
+// Статический метод принадлежит классу.
+class A{static answer(){return 42;}}return [A.answer(),typeof new A().answer];
+
+C004 [PASS] Аксессоры класса
+Group: Классы
+Mode: value; tier: feature
+Expected: 8
+Actual: 8
+Execution ms: 0.308; Promise jobs: 0
+Explanation: Getter и setter в class.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// C004 Аксессоры класса
+// Getter и setter в class.
+class A{get x(){return this.v*2;}set x(n){this.v=n;}}var a=new A();a.x=4;return a.x;
+
+C005 [PASS] Класс нельзя вызвать без new
+Group: Классы
+Mode: throw:TypeError; tier: feature
+Expected: TypeError
+Actual: TypeError
+Execution ms: 0.602; Promise jobs: 0
+Explanation: Проверяется поведение класса при неверном вызове.
+Error: TypeError; Class constructor cannot be called without the new keyword
+JSRT: 0x00030001; cases\C005.js (3,8)
+TypeError: Class constructor cannot be called without the new keyword
+   at A (cases\C005.js:4:8)
+   at Anonymous function (cases\C005.js:4:11)
+   at Anonymous function (cases\C005.js:1:13)
+   at Global code (cases\C005.js:1:2)
+Source:
+// C005 Класс нельзя вызвать без new
+// Проверяется поведение класса при неверном вызове.
+class A{} A();
+
+C006 [PASS] instanceof при наследовании
+Group: Классы
+Mode: value; tier: feature
+Expected: [true,true]
+Actual: [true,true]
+Execution ms: 0.661; Promise jobs: 0
+Explanation: Экземпляр связан с обеими ступенями прототипа.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// C006 instanceof при наследовании
+// Экземпляр связан с обеими ступенями прототипа.
+class A{}class B extends A{}var b=new B();return [b instanceof A,b instanceof B];
+
+C007 [PASS] this до super
+Group: Классы
+Mode: throw:ReferenceError; tier: feature
+Expected: ReferenceError
+Actual: ReferenceError
+Execution ms: 0.730; Promise jobs: 0
+Explanation: Отрицательный тест порядка инициализации наследника.
+Error: ReferenceError; Use before declaration
+JSRT: 0x00030001; cases\C007.js (3,42)
+ReferenceError: Use before declaration
+   at B (cases\C007.js:4:42)
+   at Anonymous function (cases\C007.js:4:61)
+   at Anonymous function (cases\C007.js:1:13)
+   at Global code (cases\C007.js:1:2)
+Source:
+// C007 this до super
+// Отрицательный тест порядка инициализации наследника.
+class A{}class B extends A{constructor(){this.x=1;super();}}new B();
+
+M001 [PASS] Изменение Map
+Group: Map Set и слабые коллекции
+Mode: value; tier: feature
+Expected: [3,2,true]
+Actual: [3,2,true]
+Execution ms: 0.861; Promise jobs: 0
+Explanation: Запись, обновление и размер.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// M001 Изменение Map
+// Запись, обновление и размер.
+if(!(typeof Map==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var m=new Map();m.set("potion",2).set("key",1);m.set("potion",3);return [m.get("potion"),m.size,m.has("key")];
+
+M002 [PASS] Порядок обхода Map
+Group: Map Set и слабые коллекции
+Mode: value; tier: feature
+Expected: ["b","a"]
+Actual: ["b","a"]
+Execution ms: 0.786; Promise jobs: 0
+Explanation: Обход следует порядку вставки.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// M002 Порядок обхода Map
+// Обход следует порядку вставки.
+if(!(typeof Map==="function" && typeof Array.from==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return Array.from(new Map([["b",2],["a",1]]).keys());
+
+M003 [PASS] Ключи Map являются объектами
+Group: Map Set и слабые коллекции
+Mode: value; tier: feature
+Expected: [2,1,2]
+Actual: [2,1,2]
+Execution ms: 1.093; Promise jobs: 0
+Explanation: Разные объекты не сливаются в один ключ.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// M003 Ключи Map являются объектами
+// Разные объекты не сливаются в один ключ.
+if(!(typeof Map==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var a={},b={};var m=new Map([[a,1],[b,2]]);return [m.size,m.get(a),m.get(b)];
+
+M004 [PASS] Удаление и clear
+Group: Map Set и слабые коллекции
+Mode: value; tier: feature
+Expected: [true,0]
+Actual: [true,0]
+Execution ms: 0.999; Promise jobs: 0
+Explanation: Проверяются оба способа удаления.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// M004 Удаление и clear
+// Проверяются оба способа удаления.
+if(!(typeof Map==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var m=new Map([[1,2]]);var d=m.delete(1);m.set(2,3);m.clear();return [d,m.size];
+
+M005 [PASS] Уникальность Set
+Group: Map Set и слабые коллекции
+Mode: value; tier: feature
+Expected: [2,["fire","ice"]]
+Actual: [2,["fire","ice"]]
+Execution ms: 0.557; Promise jobs: 0
+Explanation: Повтор устраняется, порядок сохраняется.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// M005 Уникальность Set
+// Повтор устраняется, порядок сохраняется.
+if(!(typeof Set==="function" && typeof Array.from==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var s=new Set(["fire","ice","fire"]);return [s.size,Array.from(s)];
+
+M006 [PASS] NaN и нули в Set
+Group: Map Set и слабые коллекции
+Mode: value; tier: feature
+Expected: [2,true]
+Actual: [2,true]
+Execution ms: 0.939; Promise jobs: 0
+Explanation: Коллекция использует SameValueZero.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// M006 NaN и нули в Set
+// Коллекция использует SameValueZero.
+if(!(typeof Set==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var s=new Set([NaN,NaN,0,-0]);return [s.size,s.has(NaN)];
+
+M007 [PASS] WeakMap
+Group: Map Set и слабые коллекции
+Mode: value; tier: feature
+Expected: [9,true,"undefined"]
+Actual: [9,true,"undefined"]
+Execution ms: 0.837; Promise jobs: 0
+Explanation: Функциональность WeakMap; сборка мусора не оценивается.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// M007 WeakMap
+// Функциональность WeakMap; сборка мусора не оценивается.
+if(!(typeof Map==="function" && typeof WeakMap==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var k={};var w=new WeakMap();w.set(k,9);return [w.get(k),w.has(k),typeof w.size];
+
+M008 [PASS] WeakMap отвергает числовой ключ
+Group: Map Set и слабые коллекции
+Mode: throw:TypeError; tier: feature
+Expected: TypeError
+Actual: TypeError
+Execution ms: 0.372; Promise jobs: 0
+Explanation: Обычное число не является допустимым слабым ключом.
+Error: TypeError; WeakMap.prototype.set: 'key' is not an object
+JSRT: 0x00030001; cases\M008.js (4,21)
+TypeError: WeakMap.prototype.set: 'key' is not an object
+   at Anonymous function (cases\M008.js:5:21)
+   at Anonymous function (cases\M008.js:1:13)
+   at Global code (cases\M008.js:1:2)
+Source:
+// M008 WeakMap отвергает числовой ключ
+// Обычное число не является допустимым слабым ключом.
+if(!(typeof Map==="function" && typeof WeakMap==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var w=new WeakMap();w.set(1,2);
+
+M009 [PASS] WeakSet
+Group: Map Set и слабые коллекции
+Mode: value; tier: feature
+Expected: [true,true,false]
+Actual: [true,true,false]
+Execution ms: 1.279; Promise jobs: 0
+Explanation: Добавление и удаление объекта.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// M009 WeakSet
+// Добавление и удаление объекта.
+if(!(typeof Set==="function" && typeof WeakSet==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var k={};var s=new WeakSet([k]);return [s.has(k),s.delete(k),s.has(k)];
+
+P001 [PASS] Уникальные Symbol
+Group: Symbol Proxy и Reflect
+Mode: value; tier: feature
+Expected: false
+Actual: false
+Execution ms: 0.305; Promise jobs: 0
+Explanation: Одинаковое описание не делает символы одинаковыми.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// P001 Уникальные Symbol
+// Одинаковое описание не делает символы одинаковыми.
+if(!(typeof Symbol==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return Symbol("x")===Symbol("x");
+
+P002 [PASS] Реестр Symbol.for
+Group: Symbol Proxy и Reflect
+Mode: value; tier: feature
+Expected: [true,"x"]
+Actual: [true,"x"]
+Execution ms: 1.174; Promise jobs: 0
+Explanation: Глобальный реестр и обратный поиск.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// P002 Реестр Symbol.for
+// Глобальный реестр и обратный поиск.
+if(!(typeof Symbol==="function" && typeof Symbol.for==="function" && typeof Symbol.keyFor==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return [Symbol.for("x")===Symbol.for("x"),Symbol.keyFor(Symbol.for("x"))];
+
+P003 [PASS] Символьные ключи доступны рефлексии
+Group: Symbol Proxy и Reflect
+Mode: value; tier: feature
+Expected: [1,1,99]
+Actual: [1,1,99]
+Execution ms: 1.373; Promise jobs: 0
+Explanation: Symbol не делает поле секретным.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// P003 Символьные ключи доступны рефлексии
+// Symbol не делает поле секретным.
+if(!(typeof Symbol==="function" && typeof Object.getOwnPropertySymbols==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var k=Symbol("s");var o={title:"a"};o[k]=99;return [Object.keys(o).length,Object.getOwnPropertySymbols(o).length,o[k]];
+
+P004 [PASS] Ловушка get
+Group: Symbol Proxy и Reflect
+Mode: value; tier: feature
+Expected: 8
+Actual: 8
+Execution ms: 0.398; Promise jobs: 0
+Explanation: Перехват чтения свойства.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// P004 Ловушка get
+// Перехват чтения свойства.
+if(!(typeof Proxy==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var p=new Proxy({x:4},{get(t,k){return k==="x"?t[k]*2:t[k];}});return p.x;
+
+P005 [PASS] Строгий валидатор hp
+Group: Symbol Proxy и Reflect
+Mode: value; tier: feature
+Expected: [4,75]
+Actual: [4,75]
+Execution ms: 1.595; Promise jobs: 0
+Explanation: Исправляет пропуск NaN и Infinity из исходного примера.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// P005 Строгий валидатор hp
+// Исправляет пропуск NaN и Infinity из исходного примера.
+if(!(typeof Proxy==="function" && typeof Number.isFinite==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var p=new Proxy({hp:100},{set(t,k,v){if(k==="hp"&&(!Number.isFinite(v)||v<0))throw new RangeError("invalid hp");t[k]=v;return true;}});var rejected=0;[-1,NaN,Infinity,"5"].forEach(function(v){try{p.hp=v;}catch(e){if(e instanceof RangeError)rejected++;}});p.hp=75;return [rejected,p.hp];
+
+P006 [PASS] Ограничение исходного валидатора
+Group: Symbol Proxy и Reflect
+Mode: value; tier: feature
+Expected: [true,true]
+Actual: [true,true]
+Execution ms: 0.475; Promise jobs: 0
+Explanation: Контрольный тест показывает, почему исходное условие недостаточно.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// P006 Ограничение исходного валидатора
+// Контрольный тест показывает, почему исходное условие недостаточно.
+var accepted=[];[NaN,Infinity].forEach(function(v){accepted.push(!(typeof v!=="number"||v<0));});return accepted;
+
+P007 [PASS] Отозванный Proxy
+Group: Symbol Proxy и Reflect
+Mode: throw:TypeError; tier: feature
+Expected: TypeError
+Actual: TypeError
+Execution ms: 0.730; Promise jobs: 0
+Explanation: После revoke чтение должно завершиться ошибкой.
+Error: TypeError; method get is called on a revoked Proxy object
+JSRT: 0x00030001; cases\P007.js (4,44)
+TypeError: method get is called on a revoked Proxy object
+   at Anonymous function (cases\P007.js:5:44)
+   at Anonymous function (cases\P007.js:1:13)
+   at Global code (cases\P007.js:1:2)
+Source:
+// P007 Отозванный Proxy
+// После revoke чтение должно завершиться ошибкой.
+if(!(typeof Proxy==="function" && typeof Proxy.revocable==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var r=Proxy.revocable({x:1},{});r.revoke();return r.proxy.x;
+
+P008 [PASS] Reflect.ownKeys
+Group: Symbol Proxy и Reflect
+Mode: value; tier: feature
+Expected: [2,"symbol"]
+Actual: [2,"symbol"]
+Execution ms: 0.796; Promise jobs: 0
+Explanation: Возвращаются строковые и символьные ключи.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// P008 Reflect.ownKeys
+// Возвращаются строковые и символьные ключи.
+if(!(typeof Reflect==="object" && typeof Symbol==="function" && typeof Reflect.ownKeys==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var s=Symbol("s"),o={x:1};o[s]=2;return [Reflect.ownKeys(o).length,typeof Reflect.ownKeys(o)[1]];
+
+P009 [PASS] Reflect.apply
+Group: Symbol Proxy и Reflect
+Mode: value; tier: feature
+Expected: 6
+Actual: 6
+Execution ms: 0.760; Promise jobs: 0
+Explanation: Вызов функции с заданным this.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// P009 Reflect.apply
+// Вызов функции с заданным this.
+if(!(typeof Reflect==="object" && typeof Reflect.apply==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return Reflect.apply(function(a,b){return this.n+a+b;},{n:1},[2,3]);
+
+I001 [PASS] Генератор выдаёт значения
+Group: Итераторы и генераторы
+Mode: value; tier: feature
+Expected: [101,102,103]
+Actual: [101,102,103]
+Execution ms: 0.784; Promise jobs: 0
+Explanation: Проверяется последовательность через протокол итерации.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// I001 Генератор выдаёт значения
+// Проверяется последовательность через протокол итерации.
+if(!(typeof Array.from==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+function* g(){yield 101;yield 102;yield 103;}return Array.from(g());
+
+I002 [PASS] Завершение генератора
+Group: Итераторы и генераторы
+Mode: value; tier: feature
+Expected: [{"value":1,"done":false},{"value":9,"done":true},{"done":true}]
+Actual: [{"value":1,"done":false},{"value":9,"done":true},{"done":true}]
+Execution ms: 0.778; Promise jobs: 0
+Explanation: Проверяется done, return и повторный next после завершения.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// I002 Завершение генератора
+// Проверяется done, return и повторный next после завершения.
+function* g(){yield 1;return 9;}var x=g();return [x.next(),x.next(),x.next()];
+
+I003 [PASS] Передача в next
+Group: Итераторы и генераторы
+Mode: value; tier: feature
+Expected: 14
+Actual: 14
+Execution ms: 0.699; Promise jobs: 0
+Explanation: Аргумент next становится результатом yield.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// I003 Передача в next
+// Аргумент next становится результатом yield.
+function* g(){var x=yield 1;yield x*2;}var a=g();a.next();return a.next(7).value;
+
+I004 [PASS] Делегирование yield star
+Group: Итераторы и генераторы
+Mode: value; tier: feature
+Expected: [1,2,3]
+Actual: [1,2,3]
+Execution ms: 0.928; Promise jobs: 0
+Explanation: yield* делегирует обход другому iterable.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// I004 Делегирование yield star
+// yield* делегирует обход другому iterable.
+if(!(typeof Array.from==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+function* g(){yield* [1,2];yield 3;}return Array.from(g());
+
+I005 [PASS] for of
+Group: Итераторы и генераторы
+Mode: value; tier: feature
+Expected: [6,8,10]
+Actual: [6,8,10]
+Execution ms: 0.775; Promise jobs: 0
+Explanation: Отдельная проверка for...of.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// I005 for of
+// Отдельная проверка for...of.
+var out=[];for(var x of [3,4,5])out.push(x*2);return out;
+
+I006 [PASS] Пользовательский итератор
+Group: Итераторы и генераторы
+Mode: value; tier: feature
+Expected: [1,2,3]
+Actual: [1,2,3]
+Execution ms: 1.066; Promise jobs: 0
+Explanation: Проверяется ручная реализация iterator protocol.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// I006 Пользовательский итератор
+// Проверяется ручная реализация iterator protocol.
+if(!(typeof Symbol==="function" && typeof Array.from==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var o={[Symbol.iterator]:function(){var n=0;return {next:function(){return n<3?{value:++n,done:false}:{done:true};}};}};return Array.from(o);
+
+I007 [PASS] Закрытие итератора при break
+Group: Итераторы и генераторы
+Mode: value; tier: feature
+Expected: true
+Actual: true
+Execution ms: 1.110; Promise jobs: 0
+Explanation: for...of вызывает return при досрочном выходе.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// I007 Закрытие итератора при break
+// for...of вызывает return при досрочном выходе.
+if(!(typeof Symbol==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var closed=false;var o={[Symbol.iterator]:function(){return {next:function(){return {value:1,done:false};},return:function(){closed=true;return {done:true};}};}};for(var x of o){break;}return closed;
+
+I008 [PASS] return генератора
+Group: Итераторы и генераторы
+Mode: value; tier: feature
+Expected: [{"value":2,"done":false},{"value":9,"done":true}]
+Actual: [{"value":2,"done":false},{"value":9,"done":true}]
+Execution ms: 1.625; Promise jobs: 0
+Explanation: Выполнение finally при досрочном завершении.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// I008 return генератора
+// Выполнение finally при досрочном завершении.
+function* g(){try{yield 1;}finally{yield 2;}}var a=g();a.next();return [a.return(9),a.next()];
+
+T001 [PASS] Uint8Array чтение и запись
+Group: Бинарные данные
+Mode: value; tier: feature
+Expected: [true,3,[10,25,30]]
+Actual: [true,3,[10,25,30]]
+Execution ms: 1.101; Promise jobs: 0
+Explanation: Полная проверка всех элементов.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// T001 Uint8Array чтение и запись
+// Полная проверка всех элементов.
+if(!(typeof Uint8Array==="function" && typeof Array.from==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var a=new Uint8Array([10,20,30]);a[1]+=5;return [a instanceof Uint8Array,a.length,Array.from(a)];
+
+T002 [PASS] Преобразование Uint8Array
+Group: Бинарные данные
+Mode: value; tier: feature
+Expected: [0,255,1]
+Actual: [0,255,1]
+Execution ms: 0.641; Promise jobs: 0
+Explanation: Переполнение, отрицательное значение и дробная часть.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// T002 Преобразование Uint8Array
+// Переполнение, отрицательное значение и дробная часть.
+if(!(typeof Uint8Array==="function" && typeof Array.from==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return Array.from(new Uint8Array([256,-1,1.9]));
+
+T003 [PASS] Общий ArrayBuffer
+Group: Бинарные данные
+Mode: value; tier: feature
+Expected: [9,4]
+Actual: [9,4]
+Execution ms: 0.614; Promise jobs: 0
+Explanation: Представления видят один и тот же буфер.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// T003 Общий ArrayBuffer
+// Представления видят один и тот же буфер.
+if(!(typeof ArrayBuffer==="function" && typeof Uint8Array==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var b=new ArrayBuffer(4);var a=new Uint8Array(b);var c=new Uint8Array(b);a[0]=9;return [c[0],b.byteLength];
+
+T004 [PASS] DataView порядок байтов
+Group: Бинарные данные
+Mode: value; tier: feature
+Expected: [18,52]
+Actual: [18,52]
+Execution ms: 0.733; Promise jobs: 0
+Explanation: Проверяется явно заданный big-endian.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// T004 DataView порядок байтов
+// Проверяется явно заданный big-endian.
+if(!(typeof ArrayBuffer==="function" && typeof DataView==="function" && typeof Uint8Array==="function" && typeof Array.from==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var b=new ArrayBuffer(2),v=new DataView(b);v.setUint16(0,0x1234,false);return Array.from(new Uint8Array(b));
+
+T005 [PASS] subarray разделяет память
+Group: Бинарные данные
+Mode: value; tier: feature
+Expected: [1,8,3]
+Actual: [1,8,3]
+Execution ms: 1.190; Promise jobs: 0
+Explanation: Изменение view отражается в исходном массиве.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// T005 subarray разделяет память
+// Изменение view отражается в исходном массиве.
+if(!(typeof Uint8Array==="function" && typeof Array.from==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var a=new Uint8Array([1,2,3]);var b=a.subarray(1);b[0]=8;return Array.from(a);
+
+T006 [PASS] slice копирует память
+Group: Бинарные данные
+Mode: value; tier: feature
+Expected: [1,2,3]
+Actual: [1,2,3]
+Execution ms: 1.172; Promise jobs: 0
+Explanation: Копия не меняет исходный буфер.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// T006 slice копирует память
+// Копия не меняет исходный буфер.
+if(!(typeof Uint8Array==="function" && typeof Array.from==="function" && typeof Uint8Array.prototype.slice==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var a=new Uint8Array([1,2,3]);var b=a.slice(1);b[0]=8;return Array.from(a);
+
+T007 [PASS] DataView за границей
+Group: Бинарные данные
+Mode: throw:RangeError; tier: feature
+Expected: RangeError
+Actual: RangeError
+Execution ms: 1.042; Promise jobs: 0
+Explanation: Выход за диапазон обрабатывается исключением.
+Error: RangeError; DataView operation access beyond specified buffer length
+JSRT: 0x00030001; cases\T007.js (4,1)
+RangeError: DataView operation access beyond specified buffer length
+   at Anonymous function (cases\T007.js:5:1)
+   at Anonymous function (cases\T007.js:1:13)
+   at Global code (cases\T007.js:1:2)
+Source:
+// T007 DataView за границей
+// Выход за диапазон обрабатывается исключением.
+if(!(typeof ArrayBuffer==="function" && typeof DataView==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return new DataView(new ArrayBuffer(2)).getUint32(0);
+
+T008 [PASS] Float64Array
+Group: Бинарные данные
+Mode: value; tier: feature
+Expected: [8,3.75]
+Actual: [8,3.75]
+Execution ms: 1.059; Promise jobs: 0
+Explanation: Размер элемента не зависит от Win32 или Win64.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// T008 Float64Array
+// Размер элемента не зависит от Win32 или Win64.
+if(!(typeof Float64Array==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var a=new Float64Array([1.5,2.25]);return [a.BYTES_PER_ELEMENT,a[0]+a[1]];
+
+J001 [PASS] Сериализация и восстановление
+Group: JSON
+Mode: value; tier: core
+Expected: {"engine":"ChakraCore","working":true,"tests":13}
+Actual: {"engine":"ChakraCore","working":true,"tests":13}
+Execution ms: 0.364; Promise jobs: 0
+Explanation: Контроль типов простого объекта.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// J001 Сериализация и восстановление
+// Контроль типов простого объекта.
+var o={engine:"ChakraCore",working:true,tests:13};return JSON.parse(JSON.stringify(o));
+
+J002 [PASS] Unicode и экранирование JSON
+Group: JSON
+Mode: value; tier: core
+Expected: true
+Actual: true
+Execution ms: 0.343; Promise jobs: 0
+Explanation: Переносы, кавычки и обратный слеш не теряются.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// J002 Unicode и экранирование JSON
+// Переносы, кавычки и обратный слеш не теряются.
+var s="Привет\n\"x\"\\end";return JSON.parse(JSON.stringify(s))===s;
+
+J003 [PASS] Некорректный JSON
+Group: JSON
+Mode: throw:SyntaxError; tier: core
+Expected: SyntaxError
+Actual: SyntaxError
+Execution ms: 0.607; Promise jobs: 0
+Explanation: Парсер обязан отвергнуть повреждённый JSON.
+Error: SyntaxError; JSON.parse Error: Invalid character at position:2
+JSRT: 0x00030001; cases\J003.js (3,1)
+SyntaxError: JSON.parse Error: Invalid character at position:2
+   at Anonymous function (cases\J003.js:4:1)
+   at Anonymous function (cases\J003.js:1:13)
+   at Global code (cases\J003.js:1:2)
+Source:
+// J003 Некорректный JSON
+// Парсер обязан отвергнуть повреждённый JSON.
+return JSON.parse("{broken}");
+
+J004 [PASS] Циклическая ссылка
+Group: JSON
+Mode: throw:TypeError; tier: core
+Expected: TypeError
+Actual: TypeError
+Execution ms: 0.657; Promise jobs: 0
+Explanation: Циклические структуры без преобразователя не сериализуются.
+Error: TypeError; Circular reference in value argument not supported
+JSRT: 0x00030001; cases\J004.js (3,19)
+TypeError: Circular reference in value argument not supported
+   at Anonymous function (cases\J004.js:4:19)
+   at Anonymous function (cases\J004.js:1:13)
+   at Global code (cases\J004.js:1:2)
+Source:
+// J004 Циклическая ссылка
+// Циклические структуры без преобразователя не сериализуются.
+var o={};o.self=o;return JSON.stringify(o);
+
+J005 [PASS] undefined в JSON
+Group: JSON
+Mode: value; tier: core
+Expected: ["{\"y\":1}","[null,1]"]
+Actual: ["{\"y\":1}","[null,1]"]
+Execution ms: 0.935; Promise jobs: 0
+Explanation: Поля объекта и элементы массива обрабатываются по-разному.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// J005 undefined в JSON
+// Поля объекта и элементы массива обрабатываются по-разному.
+return [JSON.stringify({x:undefined,y:1}),JSON.stringify([undefined,1])];
+
+J006 [PASS] NaN и Infinity в JSON
+Group: JSON
+Mode: value; tier: core
+Expected: "[null,null,null]"
+Actual: "[null,null,null]"
+Execution ms: 0.812; Promise jobs: 0
+Explanation: Специальные числа становятся null.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// J006 NaN и Infinity в JSON
+// Специальные числа становятся null.
+return JSON.stringify([NaN,Infinity,-Infinity]);
+
+J007 [PASS] Функция reviver
+Group: JSON
+Mode: value; tier: core
+Expected: 6
+Actual: 6
+Execution ms: 0.638; Promise jobs: 0
+Explanation: Преобразование значения при восстановлении.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// J007 Функция reviver
+// Преобразование значения при восстановлении.
+return JSON.parse("{\"n\":3}",function(k,v){return k==="n"?v*2:v;}).n;
+
+J008 [PASS] Метод toJSON
+Group: JSON
+Mode: value; tier: core
+Expected: "{\"x\":7}"
+Actual: "{\"x\":7}"
+Execution ms: 0.427; Promise jobs: 0
+Explanation: Настройка сериализованного представления.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// J008 Метод toJSON
+// Настройка сериализованного представления.
+return JSON.stringify({toJSON:function(){return {x:7};}});
+
+E001 [PASS] Перехват TypeError
+Group: Исключения и ошибки
+Mode: value; tier: core
+Expected: ["TypeError","demo",true]
+Actual: ["TypeError","demo",true]
+Execution ms: 0.893; Promise jobs: 0
+Explanation: Контроль вручную созданной ошибки.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// E001 Перехват TypeError
+// Контроль вручную созданной ошибки.
+try{throw new TypeError("demo");}catch(e){return [e.name,e.message,e instanceof TypeError];}
+
+E002 [PASS] Автоматический TypeError
+Group: Исключения и ошибки
+Mode: throw:TypeError; tier: core
+Expected: TypeError
+Actual: TypeError
+Execution ms: 0.706; Promise jobs: 0
+Explanation: В отличие от исходного примера ошибку порождает операция.
+Error: TypeError; Unable to get property 'missing' of undefined or null reference
+JSRT: 0x00030001; cases\E002.js (3,12)
+TypeError: Unable to get property 'missing' of undefined or null reference
+   at Anonymous function (cases\E002.js:4:12)
+   at Anonymous function (cases\E002.js:1:13)
+   at Global code (cases\E002.js:1:2)
+Source:
+// E002 Автоматический TypeError
+// В отличие от исходного примера ошибку порождает операция.
+var x=null;return x.missing;
+
+E003 [PASS] Автоматический ReferenceError
+Group: Исключения и ошибки
+Mode: throw:ReferenceError; tier: core
+Expected: ReferenceError
+Actual: ReferenceError
+Execution ms: 0.480; Promise jobs: 0
+Explanation: Обращение к неизвестному идентификатору.
+Error: ReferenceError; 'unknownLabIdentifier' is not defined
+JSRT: 0x00030001; cases\E003.js (3,1)
+ReferenceError: 'unknownLabIdentifier' is not defined
+   at Anonymous function (cases\E003.js:4:1)
+   at Anonymous function (cases\E003.js:1:13)
+   at Global code (cases\E003.js:1:2)
+Source:
+// E003 Автоматический ReferenceError
+// Обращение к неизвестному идентификатору.
+return unknownLabIdentifier;
+
+E004 [PASS] RangeError массива
+Group: Исключения и ошибки
+Mode: throw:RangeError; tier: core
+Expected: RangeError
+Actual: RangeError
+Execution ms: 0.655; Promise jobs: 0
+Explanation: Недопустимая длина массива.
+Error: RangeError; Array length must be a finite positive integer
+JSRT: 0x00030001; cases\E004.js (3,1)
+RangeError: Array length must be a finite positive integer
+   at Anonymous function (cases\E004.js:4:1)
+   at Anonymous function (cases\E004.js:1:13)
+   at Global code (cases\E004.js:1:2)
+Source:
+// E004 RangeError массива
+// Недопустимая длина массива.
+return new Array(-1);
+
+E005 [PASS] SyntaxError исходного файла
+Group: Исключения и ошибки
+Mode: throw:SyntaxError; tier: core
+Expected: SyntaxError
+Actual: SyntaxError
+Execution ms: 0.178; Promise jobs: 0
+Explanation: Проверяется ошибка разбора отдельного файла.
+Error: SyntaxError; Syntax error
+JSRT: 0x00030002; cases\E005.js (3,13)
+undefined
+Source:
+// E005 SyntaxError исходного файла
+// Проверяется ошибка разбора отдельного файла.
+return (1 + ;
+
+E006 [PASS] Выполнение finally
+Group: Исключения и ошибки
+Mode: value; tier: core
+Expected: [1,2,3]
+Actual: [1,2,3]
+Execution ms: 0.983; Promise jobs: 0
+Explanation: Порядок try, catch и finally.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// E006 Выполнение finally
+// Порядок try, catch и finally.
+var a=[];try{a.push(1);throw new Error("x");}catch(e){a.push(2);}finally{a.push(3);}return a;
+
+E007 [PASS] Ошибка пересекает границу функции
+Group: Исключения и ошибки
+Mode: value; tier: core
+Expected: "inside"
+Actual: "inside"
+Execution ms: 0.537; Promise jobs: 0
+Explanation: Ошибка передаётся вызывающему коду.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// E007 Ошибка пересекает границу функции
+// Ошибка передаётся вызывающему коду.
+function f(){throw new Error("inside");}try{f();}catch(e){return e.message;}
+
+E008 [PASS] Сброс состояния ошибки JSRT
+Group: Исключения и ошибки
+Mode: recovery; tier: host
+Expected: 42
+Actual: 42
+Execution ms: 0.641; Promise jobs: 0
+Explanation: После JsGetAndClearException выполняется второй сценарий return 6*7 в том же контексте.
+Error: Error; recoverable
+JSRT: 0x00030001; cases\E008.js (3,1)
+Error: recoverable
+   at Anonymous function (cases\E008.js:4:1)
+   at Anonymous function (cases\E008.js:1:13)
+   at Global code (cases\E008.js:1:2)
+Source:
+// E008 Сброс состояния ошибки JSRT
+// После JsGetAndClearException выполняется второй сценарий return 6*7 в том же контексте.
+throw new Error("recoverable");
+
+N001 [PASS] Number.isFinite без приведения
+Group: Числа Math даты и RegExp
+Mode: value; tier: feature
+Expected: [true,false,false,false]
+Actual: [true,false,false,false]
+Execution ms: 0.793; Promise jobs: 0
+Explanation: Строгое различение числа и строки.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// N001 Number.isFinite без приведения
+// Строгое различение числа и строки.
+if(!(typeof Number.isFinite==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return [Number.isFinite(3),Number.isFinite("3"),Number.isFinite(NaN),Number.isFinite(Infinity)];
+
+N002 [PASS] Number.isInteger
+Group: Числа Math даты и RegExp
+Mode: value; tier: feature
+Expected: [true,false,false]
+Actual: [true,false,false]
+Execution ms: 0.765; Promise jobs: 0
+Explanation: Целое число и пограничные значения.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// N002 Number.isInteger
+// Целое число и пограничные значения.
+if(!(typeof Number.isInteger==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return [Number.isInteger(3),Number.isInteger(3.5),Number.isInteger(Infinity)];
+
+N003 [PASS] Безопасные целые
+Group: Числа Math даты и RegExp
+Mode: value; tier: feature
+Expected: [9007199254740991,true,false]
+Actual: [9007199254740991,true,false]
+Execution ms: 0.722; Promise jobs: 0
+Explanation: Граница точного представления целых Number.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// N003 Безопасные целые
+// Граница точного представления целых Number.
+if(!(typeof Number.isSafeInteger==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return [Number.MAX_SAFE_INTEGER,Number.isSafeInteger(9007199254740991),Number.isSafeInteger(9007199254740992)];
+
+N004 [PASS] Math.trunc sign imul
+Group: Числа Math даты и RegExp
+Mode: value; tier: feature
+Expected: [-2,-1,-5]
+Actual: [-2,-1,-5]
+Execution ms: 0.676; Promise jobs: 0
+Explanation: Проверка расширений Math.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// N004 Math.trunc sign imul
+// Проверка расширений Math.
+if(!(typeof Math.imul==="function" && typeof Math.sign==="function" && typeof Math.trunc==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return [Math.trunc(-2.9),Math.sign(-3),Math.imul(0xFFFFFFFF,5)];
+
+N005 [PASS] Date UTC
+Group: Числа Math даты и RegExp
+Mode: value; tier: core
+Expected: [2020,0,2,"2020-01-02T03:04:05.000Z"]
+Actual: [2020,0,2,"2020-01-02T03:04:05.000Z"]
+Execution ms: 0.813; Promise jobs: 0
+Explanation: Тест не зависит от часового пояса виртуальной машины.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// N005 Date UTC
+// Тест не зависит от часового пояса виртуальной машины.
+var d=new Date(Date.UTC(2020,0,2,3,4,5));return [d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),d.toISOString()];
+
+N006 [PASS] Некорректная дата
+Group: Числа Math даты и RegExp
+Mode: value; tier: core
+Expected: true
+Actual: true
+Execution ms: 0.541; Promise jobs: 0
+Explanation: Некорректная дата имеет NaN в значении времени.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// N006 Некорректная дата
+// Некорректная дата имеет NaN в значении времени.
+return isNaN(new Date("not-a-date").getTime());
+
+N007 [PASS] Группы RegExp
+Group: Числа Math даты и RegExp
+Mode: value; tier: core
+Expected: ["item","42"]
+Actual: ["item","42"]
+Execution ms: 1.035; Promise jobs: 0
+Explanation: Захваты строковой и числовой части.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// N007 Группы RegExp
+// Захваты строковой и числовой части.
+return /([a-z]+)-(\d+)/.exec("item-42").slice(1);
+
+N008 [PASS] Флаг unicode
+Group: Числа Math даты и RegExp
+Mode: value; tier: feature
+Expected: true
+Actual: true
+Execution ms: 0.377; Promise jobs: 0
+Explanation: Один символ за пределами BMP в unicode режиме.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// N008 Флаг unicode
+// Один символ за пределами BMP в unicode режиме.
+return /^.$/u.test("🚀");
+
+N009 [PASS] Sticky RegExp
+Group: Числа Math даты и RegExp
+Mode: value; tier: feature
+Expected: ["a",2]
+Actual: ["a",2]
+Execution ms: 1.361; Promise jobs: 0
+Explanation: Поиск начинается строго с lastIndex.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// N009 Sticky RegExp
+// Поиск начинается строго с lastIndex.
+var r=/a/y;r.lastIndex=1;return [r.exec("ba")[0],r.lastIndex];
+
+Q001 [PASS] Promise.resolve и then
+Group: Promise и async await
+Mode: async; tier: feature
+Expected: 42
+Actual: 42
+Execution ms: 0.404; Promise jobs: 1
+Explanation: Delphi регистрирует callback и выполняет очередь продолжений.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// Q001 Promise.resolve и then
+// Delphi регистрирует callback и выполняет очередь продолжений.
+if(!(typeof Promise==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+Promise.resolve(21).then(function(x){__labActual=x*2;});
+
+Q002 [PASS] Синхронный код раньше then
+Group: Promise и async await
+Mode: async; tier: feature
+Expected: ["start","end","then"]
+Actual: ["start","end","then"]
+Execution ms: 0.771; Promise jobs: 1
+Explanation: Проверяется последовательность, а не только наличие Promise.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// Q002 Синхронный код раньше then
+// Проверяется последовательность, а не только наличие Promise.
+if(!(typeof Promise==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var log=["start"];Promise.resolve().then(function(){log.push("then");__labActual=log;});log.push("end");
+
+Q003 [PASS] Цепочка Promise
+Group: Promise и async await
+Mode: async; tier: feature
+Expected: 20
+Actual: 20
+Execution ms: 0.637; Promise jobs: 2
+Explanation: Продолжения могут добавлять новые задачи в ту же очередь.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// Q003 Цепочка Promise
+// Продолжения могут добавлять новые задачи в ту же очередь.
+if(!(typeof Promise==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+Promise.resolve(2).then(function(x){return x+3;}).then(function(x){__labActual=x*4;});
+
+Q004 [PASS] Promise rejection и catch
+Group: Promise и async await
+Mode: async; tier: feature
+Expected: "expected"
+Actual: "expected"
+Execution ms: 0.486; Promise jobs: 1
+Explanation: Отклонение обрабатывается внутри JavaScript.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// Q004 Promise rejection и catch
+// Отклонение обрабатывается внутри JavaScript.
+if(!(typeof Promise==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+Promise.reject(new Error("expected")).catch(function(e){__labActual=e.message;});
+
+Q005 [PASS] Promise.all порядок
+Group: Promise и async await
+Mode: async; tier: feature
+Expected: [3,1]
+Actual: [3,1]
+Execution ms: 1.528; Promise jobs: 3
+Explanation: Результат сохраняет порядок входов.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// Q005 Promise.all порядок
+// Результат сохраняет порядок входов.
+if(!(typeof Promise==="function" && typeof Promise.all==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+Promise.all([Promise.resolve(3),Promise.resolve(1)]).then(function(x){__labActual=x;});
+
+Q006 [PASS] Promise.race
+Group: Promise и async await
+Mode: async; tier: feature
+Expected: "first"
+Actual: "first"
+Execution ms: 1.021; Promise jobs: 3
+Explanation: Победитель определяется очередью готовых продолжений.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// Q006 Promise.race
+// Победитель определяется очередью готовых продолжений.
+if(!(typeof Promise==="function" && typeof Promise.race==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+Promise.race([Promise.resolve("first"),Promise.resolve("second")]).then(function(x){__labActual=x;});
+
+Q007 [PASS] Тогдаемый объект
+Group: Promise и async await
+Mode: async; tier: feature
+Expected: 8
+Actual: 8
+Execution ms: 0.372; Promise jobs: 2
+Explanation: Обработка thenable через Promise.resolve.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// Q007 Тогдаемый объект
+// Обработка thenable через Promise.resolve.
+if(!(typeof Promise==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+Promise.resolve({then:function(resolve){resolve(8);}}).then(function(x){__labActual=x;});
+
+Q008 [PASS] async и await
+Group: Promise и async await
+Mode: async; tier: feature
+Expected: 6
+Actual: 6
+Execution ms: 0.564; Promise jobs: 2
+Explanation: Проверяются синтаксис async/await и обслуживание продолжений.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// Q008 async и await
+// Проверяются синтаксис async/await и обслуживание продолжений.
+if(!(typeof Promise==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+async function f(){return (await Promise.resolve(5))+1;}f().then(function(x){__labActual=x;});
+
+Q009 [PASS] Исключение внутри async
+Group: Promise и async await
+Mode: async; tier: feature
+Expected: ["TypeError","async error"]
+Actual: ["TypeError","async error"]
+Execution ms: 1.513; Promise jobs: 1
+Explanation: Ошибка async функции становится rejected Promise.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// Q009 Исключение внутри async
+// Ошибка async функции становится rejected Promise.
+async function f(){throw new TypeError("async error");}f().catch(function(e){__labActual=[e.name,e.message];});
+
+Q010 [PASS] Контроль без обработки очереди
+Group: Promise и async await
+Mode: nopump; tier: host
+Expected: "sync"
+Actual: "sync"
+Execution ms: 0.583; Promise jobs: 0
+Explanation: Продолжение оставлено в очереди намеренно; PASS означает подтверждение необходимости pump.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// Q010 Контроль без обработки очереди
+// Продолжение оставлено в очереди намеренно; PASS означает подтверждение необходимости pump.
+__labActual="sync";Promise.resolve().then(function(){__labActual="then";});
+
+H001 [PASS] Нативная функция hostAdd
+Group: Взаимодействие с Delphi хостом
+Mode: value; tier: host
+Expected: 42
+Actual: 42
+Execution ms: 0.392; Promise jobs: 0
+Explanation: JavaScript вызывает callback Delphi, числа передаются через JSRT.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// H001 Нативная функция hostAdd
+// JavaScript вызывает callback Delphi, числа передаются через JSRT.
+return hostAdd(20,22);
+
+H002 [PASS] Дробные числа через hostAdd
+Group: Взаимодействие с Delphi хостом
+Mode: value; tier: host
+Expected: 3.75
+Actual: 3.75
+Execution ms: 0.491; Promise jobs: 0
+Explanation: Double проходит границу языка без округления к Integer.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// H002 Дробные числа через hostAdd
+// Double проходит границу языка без округления к Integer.
+return hostAdd(1.5,2.25);
+
+H003 [PASS] Проверка типов в native callback
+Group: Взаимодействие с Delphi хостом
+Mode: throw:TypeError; tier: host
+Expected: TypeError
+Actual: TypeError
+Execution ms: 1.101; Promise jobs: 0
+Explanation: Delphi создаёт TypeError через JSRT; исключение не пересекает C ABI.
+Error: TypeError; hostAdd arguments must be numbers
+JSRT: 0x00030001; cases\H003.js (3,1)
+TypeError: hostAdd arguments must be numbers
+   at Anonymous function (cases\H003.js:4:1)
+   at Anonymous function (cases\H003.js:1:13)
+   at Global code (cases\H003.js:1:2)
+Source:
+// H003 Проверка типов в native callback
+// Delphi создаёт TypeError через JSRT; исключение не пересекает C ABI.
+return hostAdd("x",1);
+
+H004 [PASS] Проверка количества аргументов callback
+Group: Взаимодействие с Delphi хостом
+Mode: throw:TypeError; tier: host
+Expected: TypeError
+Actual: TypeError
+Execution ms: 0.394; Promise jobs: 0
+Explanation: Callback корректно учитывает служебный аргумент this.
+Error: TypeError; hostAdd expects exactly two numeric arguments
+JSRT: 0x00030001; cases\H004.js (3,1)
+TypeError: hostAdd expects exactly two numeric arguments
+   at Anonymous function (cases\H004.js:4:1)
+   at Anonymous function (cases\H004.js:1:13)
+   at Global code (cases\H004.js:1:2)
+Source:
+// H004 Проверка количества аргументов callback
+// Callback корректно учитывает служебный аргумент this.
+return hostAdd(1);
+
+H005 [PASS] Сборщик мусора и повторное выполнение
+Group: Взаимодействие с Delphi хостом
+Mode: gc; tier: host
+Expected: 42
+Actual: 42
+Execution ms: 4.155; Promise jobs: 0
+Explanation: После выполнения Delphi вызывает JsCollectGarbage и запускает контроль 6*7.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// H005 Сборщик мусора и повторное выполнение
+// После выполнения Delphi вызывает JsCollectGarbage и запускает контроль 6*7.
+var a=[];for(var i=0;i<5000;i++)a.push({i:i});a=null;return 42;
+
+H006 [PASS] Архитектура передана хостом
+Group: Взаимодействие с Delphi хостом
+Mode: value; tier: host
+Expected: true
+Actual: true
+Execution ms: 0.330; Promise jobs: 0
+Explanation: В отчёте отдельно записывается конкретное значение Win32 или Win64.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// H006 Архитектура передана хостом
+// В отчёте отдельно записывается конкретное значение Win32 или Win64.
+return typeof __hostArchitecture==="string" && (__hostPointerBits===32||__hostPointerBits===64);
+
+H007 [PASS] Независимость окружения теста
+Group: Взаимодействие с Delphi хостом
+Mode: value; tier: host
+Expected: "undefined"
+Actual: "undefined"
+Execution ms: 0.625; Promise jobs: 0
+Explanation: Каждый тест имеет отдельный процесс и runtime.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// H007 Независимость окружения теста
+// Каждый тест имеет отдельный процесс и runtime.
+return typeof markerFromAnotherTest;
+
+H008 [PASS] Создание локального состояния
+Group: Взаимодействие с Delphi хостом
+Mode: value; tier: host
+Expected: 7
+Actual: 7
+Execution ms: 0.461; Promise jobs: 0
+Explanation: Состояние этого теста не должно попадать в другой worker.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// H008 Создание локального состояния
+// Состояние этого теста не должно попадать в другой worker.
+var markerFromAnotherTest=7;return markerFromAnotherTest;
+
+H009 [PASS] Watchdog бесконечного цикла
+Group: Взаимодействие с Delphi хостом
+Mode: watchdog; tier: host
+Expected: TIMEOUT
+Actual: TIMEOUT
+Execution ms: 294953.156; Promise jobs: 0
+Explanation: PASS ставится родителем только после подтверждения входа worker в выполнение сценария.
+Error: ; Watchdog stopped a worker after confirmed script entry
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// H009 Watchdog бесконечного цикла
+// PASS ставится родителем только после подтверждения входа worker в выполнение сценария.
+hostMarkStarted();while(true){}
+
+ENV01 [PASS] Отсутствие window
+Group: Границы готового хоста
+Mode: value; tier: host
+Expected: "undefined"
+Actual: "undefined"
+Execution ms: 1.103; Promise jobs: 0
+Explanation: PASS подтверждает отсутствие window в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// ENV01 Отсутствие window
+// PASS подтверждает отсутствие window в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+return typeof window;
+
+ENV02 [PASS] Отсутствие document
+Group: Границы готового хоста
+Mode: value; tier: host
+Expected: "undefined"
+Actual: "undefined"
+Execution ms: 0.471; Promise jobs: 0
+Explanation: PASS подтверждает отсутствие document в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// ENV02 Отсутствие document
+// PASS подтверждает отсутствие document в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+return typeof document;
+
+ENV03 [PASS] Отсутствие fetch
+Group: Границы готового хоста
+Mode: value; tier: host
+Expected: "undefined"
+Actual: "undefined"
+Execution ms: 0.526; Promise jobs: 0
+Explanation: PASS подтверждает отсутствие fetch в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// ENV03 Отсутствие fetch
+// PASS подтверждает отсутствие fetch в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+return typeof fetch;
+
+ENV04 [PASS] Отсутствие setTimeout
+Group: Границы готового хоста
+Mode: value; tier: host
+Expected: "undefined"
+Actual: "undefined"
+Execution ms: 0.346; Promise jobs: 0
+Explanation: PASS подтверждает отсутствие setTimeout в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// ENV04 Отсутствие setTimeout
+// PASS подтверждает отсутствие setTimeout в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+return typeof setTimeout;
+
+ENV05 [PASS] Отсутствие require
+Group: Границы готового хоста
+Mode: value; tier: host
+Expected: "undefined"
+Actual: "undefined"
+Execution ms: 0.483; Promise jobs: 0
+Explanation: PASS подтверждает отсутствие require в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// ENV05 Отсутствие require
+// PASS подтверждает отсутствие require в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+return typeof require;
+
+ENV06 [PASS] Отсутствие process
+Group: Границы готового хоста
+Mode: value; tier: host
+Expected: "undefined"
+Actual: "undefined"
+Execution ms: 0.294; Promise jobs: 0
+Explanation: PASS подтверждает отсутствие process в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// ENV06 Отсутствие process
+// PASS подтверждает отсутствие process в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+return typeof process;
+
+ENV07 [PASS] Отсутствие console
+Group: Границы готового хоста
+Mode: value; tier: host
+Expected: "undefined"
+Actual: "undefined"
+Execution ms: 0.710; Promise jobs: 0
+Explanation: PASS подтверждает отсутствие console в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// ENV07 Отсутствие console
+// PASS подтверждает отсутствие console в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+return typeof console;
+
+ENV08 [PASS] Отсутствие XMLHttpRequest
+Group: Границы готового хоста
+Mode: value; tier: host
+Expected: "undefined"
+Actual: "undefined"
+Execution ms: 0.294; Promise jobs: 0
+Explanation: PASS подтверждает отсутствие XMLHttpRequest в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// ENV08 Отсутствие XMLHttpRequest
+// PASS подтверждает отсутствие XMLHttpRequest в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+return typeof XMLHttpRequest;
+
+ENV09 [PASS] Отсутствие localStorage
+Group: Границы готового хоста
+Mode: value; tier: host
+Expected: "undefined"
+Actual: "undefined"
+Execution ms: 0.422; Promise jobs: 0
+Explanation: PASS подтверждает отсутствие localStorage в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// ENV09 Отсутствие localStorage
+// PASS подтверждает отсутствие localStorage в этом хосте. Это не означает отсутствие API в браузере или Node.js.
+return typeof localStorage;
+
+ENV10 [PASS] import нельзя запускать как обычный script
+Group: Границы готового хоста
+Mode: throw:SyntaxError; tier: host
+Expected: SyntaxError
+Actual: SyntaxError
+Execution ms: 0.222; Promise jobs: 0
+Explanation: В этом хосте нет загрузчика модулей. Проверяется classic-script режим JSRT.
+Error: SyntaxError; Module import or export statement unexpected here
+JSRT: 0x00030002; cases\ENV10.js (3,1)
+undefined
+Source:
+// ENV10 import нельзя запускать как обычный script
+// В этом хосте нет загрузчика модулей. Проверяется classic-script режим JSRT.
+import x from "missing-module.js";return x;
+
+X001 [PASS] Оператор возведения в степень
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: 1024
+Actual: 1024
+Execution ms: 0.239; Promise jobs: 0
+Explanation: Выявляет поддержку оператора exponentiation.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// X001 Оператор возведения в степень
+// Выявляет поддержку оператора exponentiation.
+return 2 ** 10;
+
+X002 [PASS] Array.includes и NaN
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: true
+Actual: true
+Execution ms: 1.026; Promise jobs: 0
+Explanation: Отличается от indexOf по обработке NaN.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// X002 Array.includes и NaN
+// Отличается от indexOf по обработке NaN.
+if(!(typeof Array.prototype.includes==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return [1,NaN].includes(NaN);
+
+X003 [PASS] Object.values и entries
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: [[1,2],[["a",1],["b",2]]]
+Actual: [[1,2],[["a",1],["b",2]]]
+Execution ms: 0.602; Promise jobs: 0
+Explanation: Проверка расширений Object.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// X003 Object.values и entries
+// Проверка расширений Object.
+if(!(typeof Object.entries==="function" && typeof Object.values==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return [Object.values({a:1,b:2}),Object.entries({a:1,b:2})];
+
+X004 [PASS] padStart и padEnd
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: ["007","x.."]
+Actual: ["007","x.."]
+Execution ms: 1.025; Promise jobs: 0
+Explanation: Заполнение строк до нужной длины.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// X004 padStart и padEnd
+// Заполнение строк до нужной длины.
+if(!(typeof String.prototype.padEnd==="function" && typeof String.prototype.padStart==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return ["7".padStart(3,"0"),"x".padEnd(3,".")];
+
+X005 [UNSUPPORTED] Object rest и spread
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: {"b":2,"c":3}
+Actual: SyntaxError
+Execution ms: 0.256; Promise jobs: 0
+Explanation: Проверка синтаксиса расширений объектов.
+Error: SyntaxError; Expected identifier, string or number
+JSRT: 0x00030002; cases\X005.js (3,8)
+undefined
+Source:
+// X005 Object rest и spread
+// Проверка синтаксиса расширений объектов.
+var {a,...r}={a:1,b:2};return {...r,c:3};
+
+X006 [PASS] Promise.finally
+Group: Современные возможности вне ES2015
+Mode: async; tier: feature
+Expected: 7
+Actual: 7
+Execution ms: 0.495; Promise jobs: 5
+Explanation: Отдельная проверка finally без изменения разрешённого значения.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// X006 Promise.finally
+// Отдельная проверка finally без изменения разрешённого значения.
+if(!(typeof Promise==="function" && typeof Promise.prototype.finally==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+Promise.resolve(7).finally(function(){}).then(function(x){__labActual=x;});
+
+X007 [UNSUPPORTED] Optional chaining
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: undefined
+Actual: SyntaxError
+Execution ms: 0.257; Promise jobs: 0
+Explanation: Поддержка ?. проверяется независимо от остальных файлов.
+Error: SyntaxError; Syntax error
+JSRT: 0x00030002; cases\X007.js (3,21)
+undefined
+Source:
+// X007 Optional chaining
+// Поддержка ?. проверяется независимо от остальных файлов.
+var o=null;return o?.x;
+
+X008 [UNSUPPORTED] Nullish coalescing
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: [7,8,0,false]
+Actual: SyntaxError
+Execution ms: 0.184; Promise jobs: 0
+Explanation: Оператор ?? не заменяет 0 и false.
+Error: SyntaxError; Syntax error
+JSRT: 0x00030002; cases\X008.js (3,14)
+undefined
+Source:
+// X008 Nullish coalescing
+// Оператор ?? не заменяет 0 и false.
+return [null??7,undefined??8,0??9,false??10];
+
+X009 [UNSUPPORTED] BigInt литерал
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: "9007199254740993"
+Actual: SyntaxError
+Execution ms: 0.227; Promise jobs: 0
+Explanation: Точность BigInt не зависит от разрядности EXE.
+Error: SyntaxError; Unexpected identifier after numeric literal
+JSRT: 0x00030002; cases\X009.js (3,9)
+undefined
+Source:
+// X009 BigInt литерал
+// Точность BigInt не зависит от разрядности EXE.
+return (9007199254740991n+2n).toString();
+
+X010 [UNSUPPORTED] Приватное поле класса
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: 7
+Actual: SyntaxError
+Execution ms: 0.241; Promise jobs: 0
+Explanation: Наличие обычных class не доказывает поддержку #private.
+Error: SyntaxError; Invalid character
+JSRT: 0x00030002; cases\X010.js (3,9)
+undefined
+Source:
+// X010 Приватное поле класса
+// Наличие обычных class не доказывает поддержку #private.
+class A{#x=7;get(){return this.#x;}}return new A().get();
+
+X011 [UNSUPPORTED] Публичное поле класса
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: 7
+Actual: SyntaxError
+Execution ms: 0.210; Promise jobs: 0
+Explanation: Отдельная проверка class fields.
+Error: SyntaxError; Expected '('
+JSRT: 0x00030002; cases\X011.js (3,10)
+undefined
+Source:
+// X011 Публичное поле класса
+// Отдельная проверка class fields.
+class A{x=7;}return new A().x;
+
+X012 [UNSUPPORTED] Array.flat
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: [1,2,3]
+Actual: UnsupportedFeature
+Execution ms: 1.039; Promise jobs: 0
+Explanation: Проверка метода flat.
+Error: UnsupportedFeature; Required API is absent
+JSRT: 0x00030001; cases\X012.js (3,131)
+UnsupportedFeature: Required API is absent
+   at Anonymous function (cases\X012.js:4:131)
+   at Anonymous function (cases\X012.js:1:13)
+   at Global code (cases\X012.js:1:2)
+Source:
+// X012 Array.flat
+// Проверка метода flat.
+if(!(typeof Array.prototype.flat==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return [1,[2,[3]]].flat(2);
+
+X013 [UNSUPPORTED] Object.fromEntries
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: {"a":1,"b":2}
+Actual: UnsupportedFeature
+Execution ms: 0.426; Promise jobs: 0
+Explanation: Обратное преобразование записей в объект.
+Error: UnsupportedFeature; Required API is absent
+JSRT: 0x00030001; cases\X013.js (3,129)
+UnsupportedFeature: Required API is absent
+   at Anonymous function (cases\X013.js:4:129)
+   at Anonymous function (cases\X013.js:1:13)
+   at Global code (cases\X013.js:1:2)
+Source:
+// X013 Object.fromEntries
+// Обратное преобразование записей в объект.
+if(!(typeof Object.fromEntries==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return Object.fromEntries([["a",1],["b",2]]);
+
+X014 [UNSUPPORTED] Именованные группы RegExp
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: "abc"
+Actual: SyntaxError
+Execution ms: 0.305; Promise jobs: 0
+Explanation: Проверка синтаксиса named capture groups.
+Error: SyntaxError; Unexpected quantifier
+JSRT: 0x00030002; cases\X014.js (3,10)
+undefined
+Source:
+// X014 Именованные группы RegExp
+// Проверка синтаксиса named capture groups.
+return /(?<word>[a-z]+)/.exec("abc").groups.word;
+
+X015 [UNSUPPORTED] Lookbehind RegExp
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: true
+Actual: SyntaxError
+Execution ms: 0.397; Promise jobs: 0
+Explanation: Синтаксис lookbehind может быть неподдержан.
+Error: SyntaxError; Unexpected quantifier
+JSRT: 0x00030002; cases\X015.js (3,10)
+undefined
+Source:
+// X015 Lookbehind RegExp
+// Синтаксис lookbehind может быть неподдержан.
+return /(?<=a)b/.test("ab");
+
+X016 [UNSUPPORTED] Intl форматирование
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: "1234"
+Actual: UnsupportedFeature
+Execution ms: 0.629; Promise jobs: 0
+Explanation: Результат зависит от конфигурации Intl в конкретной DLL.
+Error: UnsupportedFeature; Required API is absent
+JSRT: 0x00030001; cases\X016.js (3,154)
+UnsupportedFeature: Required API is absent
+   at Anonymous function (cases\X016.js:4:154)
+   at Anonymous function (cases\X016.js:1:13)
+   at Global code (cases\X016.js:1:2)
+Source:
+// X016 Intl форматирование
+// Результат зависит от конфигурации Intl в конкретной DLL.
+if(!(typeof Intl==="object" && typeof Intl.NumberFormat==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return new Intl.NumberFormat("en-US",{useGrouping:false,maximumFractionDigits:0}).format(1234);
+
+X017 [PASS] Наличие WebAssembly
+Group: Современные возможности вне ES2015
+Mode: value; tier: feature
+Expected: true
+Actual: true
+Execution ms: 0.395; Promise jobs: 0
+Explanation: Проверка поверхности API; выполнение wasm не утверждается.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// X017 Наличие WebAssembly
+// Проверка поверхности API; выполнение wasm не утверждается.
+if(!(typeof WebAssembly==="object" && typeof WebAssembly.Module==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+return typeof WebAssembly==="object" && typeof WebAssembly.Module==="function";
+
+X018 [UNSUPPORTED] Promise.allSettled
+Group: Современные возможности вне ES2015
+Mode: async; tier: feature
+Expected: [{"status":"fulfilled","value":2},{"status":"rejected","reason":"x"}]
+Actual: UnsupportedFeature
+Execution ms: 0.696; Promise jobs: 0
+Explanation: Выявляет поддержку allSettled.
+Error: UnsupportedFeature; Required API is absent
+JSRT: 0x00030001; cases\X018.js (3,222)
+UnsupportedFeature: Required API is absent
+   at Global code (cases\X018.js:4:222)
+Source:
+// X018 Promise.allSettled
+// Выявляет поддержку allSettled.
+if(!(typeof Promise==="function" && typeof Set==="function" && typeof Promise.all==="function" && typeof Promise.allSettled==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+Promise.allSettled([Promise.resolve(2),Promise.reject("x")]).then(function(x){__labActual=x;});
+
+LOAD01 [PASS] Сумма первых ста тысяч чисел
+Group: Нагрузка с проверяемым результатом
+Mode: value; tier: core
+Expected: 5000050000
+Actual: 5000050000
+Execution ms: 3.229; Promise jobs: 0
+Explanation: Проверяет числовой результат; время включает разбор и выполнение, это не чистый benchmark.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// LOAD01 Сумма первых ста тысяч чисел
+// Проверяет числовой результат; время включает разбор и выполнение, это не чистый benchmark.
+var s=0;for(var i=1;i<=100000;i++)s+=i;return s;
+
+LOAD02 [PASS] Пятьдесят тысяч элементов массива
+Group: Нагрузка с проверяемым результатом
+Mode: value; tier: core
+Expected: [50000,0,49999]
+Actual: [50000,0,49999]
+Execution ms: 3.388; Promise jobs: 0
+Explanation: Проверяется объём, первый и последний элемент.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// LOAD02 Пятьдесят тысяч элементов массива
+// Проверяется объём, первый и последний элемент.
+var a=[];for(var i=0;i<50000;i++)a.push(i);return [a.length,a[0],a[49999]];
+
+LOAD03 [PASS] JSON десяти тысяч объектов
+Group: Нагрузка с проверяемым результатом
+Mode: value; tier: core
+Expected: [10000,9999,"item9999"]
+Actual: [10000,9999,"item9999"]
+Execution ms: 11.937; Promise jobs: 0
+Explanation: Проверяется целостность после сериализации.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// LOAD03 JSON десяти тысяч объектов
+// Проверяется целостность после сериализации.
+var a=[];for(var i=0;i<10000;i++)a.push({id:i,n:"item"+i});var b=JSON.parse(JSON.stringify(a));return [b.length,b[9999].id,b[9999].n];
+
+LOAD04 [PASS] Десять тысяч записей Map
+Group: Нагрузка с проверяемым результатом
+Mode: value; tier: feature
+Expected: [10000,19998]
+Actual: [10000,19998]
+Execution ms: 9.229; Promise jobs: 0
+Explanation: Небольшая функциональная нагрузка на Map.
+Error: ; 
+JSRT: 0x00000000;  (0,0)
+
+Source:
+// LOAD04 Десять тысяч записей Map
+// Небольшая функциональная нагрузка на Map.
+if(!(typeof Map==="function")){var missing=new Error("Required API is absent");missing.name="UnsupportedFeature";throw missing;}
+var m=new Map();for(var i=0;i<10000;i++)m.set(i,i*2);return [m.size,m.get(9999)];
+

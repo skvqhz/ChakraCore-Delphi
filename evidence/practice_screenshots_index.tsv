@@ -1,0 +1,18 @@
+﻿original	file	description	sha256
+image(20261126-123954).png	images/15_discount_win32_build_success.png	Сборка DiscountDemo для Win32 завершилась без ошибок	3702d39efa3d1f3c0e9bd1e92da64410c97740cf20a21fcaefbce46016820f87
+image(20261126-124019).png	images/16_discount_win32_suite_30_pass.png	Win32: итог 30 PASS / 0 FAIL и проверки D19–D30	dcea006b723c5737360560f847f4be8dc2cc47d6105fef37fc2906629757797f
+image(20261126-124040).png	images/17_discount_win32_order_6000_rate_10.png	Win32: заказ 6000,00, скидка 10%, итог 5400,00	96e7ec319d2a137a00326a2839a8be5497467b421b9a7810a41da2198d6bbf50
+image(20261126-124207).png	images/18_discount_win32_order_6000_rate_20.png	Win32: тот же заказ, скидка 20%, итог 4800,00	03a62f0ce67905c0e2aa3e26b85c7b65478af5f4dd827aab396117c90a7f90fa
+image(20261126-124247).png	images/19_discount_win32_hashes_first_rule.png	Контрольные суммы Win32 при первом правиле	c1f148c2e81c1503e8cfc9d9b60ae63abbca2758ceac432e2dc0056b20536aaa
+image(20261126-124310).png	images/20_discount_win32_hashes_changed_rule.png	Контрольные суммы Win32 после изменения правила	4857e3e697988f9915ce4b575d966a46c2413eea29a71d0055506bc8fdc0238f
+image(20261126-124336).png	images/21_discount_win32_order_400_no_discount.png	Win32: заказ 400,00 без скидки	bdbdf2daa98acbf752676561fe2be1992a32dcc00a5694ea2e196319cd7d0b0e
+image(20261126-155637).png	images/22_discount_win32_boundary_5000_result_4500.png	Win32: заказ 5000,00, скидка 10% (500,00), итог 4500,00	c1de97e413246771c74ae5c3d2846f464a685ccafd59f333f96f97e3085f6ec9
+image(20261126-124424).png	images/23_discount_win32_quantity_zero_typeerror.png	Win32: нулевое количество вызывает TypeError	4fc3e99f9a3624e9cea554923565e396c27051897cb2874359fd3b2fac079d7d
+image(20261126-124500).png	images/24_discount_win32_recovery_after_typeerror.png	Win32: правильный расчёт после TypeError	66436a696f3648082f6dfb305f05cda3f82507a0db9e828acbbbf08a15a0acc5
+image(20261126-124525).png	images/25_discount_win32_broken_js_syntaxerror.png	Win32: неверный JavaScript вызывает SyntaxError	1740a816c6f0ba9f6bd8c6f3d443bdf658c4930ff8108d625a623ad2ba265034
+image(20261126-124547).png	images/26_discount_win32_recovery_after_syntaxerror.png	Win32: правильный расчёт после SyntaxError	c44c08aa64ff3890f3a64e77e968c4259d8f855e9f126fc27eb281bfb1ea3555
+image(20261126-125036).png	images/27_discount_win64_build_success.png	Сборка DiscountDemo для Win64 завершилась без ошибок	d27aedb0993ec0a17fec332994ab89a1192bc124a08fd0682657c01e32645100
+image(20261126-125123).png	images/28_discount_win64_suite_30_pass.png	Win64: итог 30 PASS / 0 FAIL	a22d21f722ff07726885caa3d6632574aaeda06f1472d49824ef0cf17e62fc4d
+image(20261126-125217).png	images/29_discount_win64_order_6000_rate_10.png	Win64: итог 5400,00 и контрольная сумма EXE	38131cb23eed20255a2477d1fbcf83cf400a3db31bbf86a74e9b5d143841f8be
+image(20261126-125238).png	images/30_discount_win64_order_6000_rate_20.png	Win64: итог 4800,00 при прежней контрольной сумме EXE	118b3744e82df127fe501607312af1dc2fd19f169e674f2b9f8e556bb9638b4a
+image(20261125-132954).png	images/31_discount_win32_before_fix_20_pass_10_fail.png	Предварительный запуск Win32 до исправления обработки исключений: 20 PASS / 10 FAIL	ef86ba6592a44a1b85e00b2f517a2ddbd0271b948ab317a4d740f96edad081c0
